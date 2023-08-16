@@ -1,7 +1,7 @@
 # :link: Links
 
 ## :book: Docs
-- [Glossary](https://github.com/flowup/quality-metrics-cli/wiki/Glossary)
+- [glossary](https://github.com/flowup/quality-metrics-cli/wiki/Glossary)
 
 ## :briefcase: Planning
 - [GitHub Project](https://github.com/orgs/flowup/projects/3)
