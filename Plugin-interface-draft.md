@@ -130,6 +130,8 @@ type PluginType =
 type RunnerConfig = {
   /** shell command to execute */
   command: string;
+  /** path to runner artefact */
+  outputPath: string
 };
 
 type AuditMetadata = {
@@ -218,9 +220,10 @@ export function lhciPlugin(options: LHCIPluginOptions): PluginConfig {
       name: 'Lighthouse CI',
       type: 'performance-measurements',
       icon: 'lighthouse',
-      docsUrl: 'https://pushup.github.io/code-pushup/plugins/lhci',
+      docsUrl: 'https://pushup.github.io/code-pushup/plugins/lhci'
     },
     runner: {
+      outputPath: './dist/cpu/runner-outputs/lhci-plugin.json',
       command: 'npx lhci autorun',
     },
     audits: [
@@ -246,6 +249,12 @@ export function lhciPlugin(options: LHCIPluginOptions): PluginConfig {
   };
 }
 ```
+
+## Process definition of a plugin execution
+
+To .... we need:
+- outPath - name of /dist/plugin-a/runner-output.json
+- format - `JSON === RunnerOutput`
 
 ## Type definitions for plugin output
 
