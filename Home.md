@@ -10,4 +10,4 @@
 ## :microscope: Research
 - [configuration files](https://github.com/flowup/quality-metrics-cli/wiki/Research:-Configuration-files-(lessons-learned-from-ESLint))
 - [plugin interface draft](https://github.com/flowup/quality-metrics-cli/wiki/Plugin-interface-draft)
-- [CLI 3rd party libs](https://github.com/flowup/quality-metrics-cli/wiki/Research:-CLI-third-party-libs)
+- [3rd party libs](https://github.com/flowup/quality-metrics-cli/wiki/Research:-CLI-third-party-libs)
