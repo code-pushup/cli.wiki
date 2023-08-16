@@ -146,3 +146,7 @@ const promise = executeProcess({
      });
 ```
 
+
+### Parsing and validating runner output
+
+zod
