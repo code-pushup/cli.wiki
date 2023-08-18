@@ -18,3 +18,13 @@ We've decided on using JavaScript config files. But this presents the problem wh
 - [CommonJS (cjs) and Modules (esm): Import compatibility](https://adamcoster.com/blog/commonjs-and-esm-importexport-compatibility-examples)
 - TypeScript: [ECMAScript Modules in Node.js](https://www.typescriptlang.org/docs/handbook/esm-node.html)
 - Jest: [ECMAScript Modules](https://jestjs.io/docs/ecmascript-modules)
+
+## Build tools
+
+- some bundlers support multiple formats ([tsup](https://tsup.egoist.dev/), [Rollup](https://rollupjs.org/))
+  - Nx has a Rollup plugin ([@nx/rollup](https://nx.dev/packages/rollup)) :heart_eyes: 
+
+## Testing
+
+- Jest runs as CommonJS, support for ESM experimental
+- Vitest runs as ESM (also an Nx plugin :heart_eyes:)
