@@ -22,9 +22,9 @@ We've decided on using JavaScript config files. But this presents the problem wh
 ## Build tools
 
 - some bundlers support multiple formats ([tsup](https://tsup.egoist.dev/), [Rollup](https://rollupjs.org/))
-  - Nx has a Rollup plugin ([@nx/rollup](https://nx.dev/packages/rollup)) :heart_eyes: 
+  - Nx has a Rollup plugin ([@nx/rollup](https://nx.dev/packages/rollup)) 
 
 ## Testing
 
-- Jest runs as CommonJS, support for ESM experimental :grimacing: 
-- Vitest runs as ESM (also an Nx plugin :heart_eyes:)
+- Jest runs as CommonJS, support for ESM experimental 
+- Vitest runs as ESM
