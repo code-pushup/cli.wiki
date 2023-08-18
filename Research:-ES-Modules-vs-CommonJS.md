@@ -26,5 +26,5 @@ We've decided on using JavaScript config files. But this presents the problem wh
 
 ## Testing
 
-- Jest runs as CommonJS, support for ESM experimental
+- Jest runs as CommonJS, support for ESM experimental :grimacing: 
 - Vitest runs as ESM (also an Nx plugin :heart_eyes:)
