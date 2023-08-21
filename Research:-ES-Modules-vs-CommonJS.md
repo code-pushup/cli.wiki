@@ -11,7 +11,7 @@ We've decided on using JavaScript config files. But this presents the problem wh
 | explicit file extensions | `.cjs`/`.cts` | `.mjs`/`.mts` |
 | implicit file extensions (`.js`) | if `"type"` not specified or set to `"commonjs"` in `package.json` | if `"type": "module"` in `package.json` |
 | `package.json`'s `"exports"` (separate entry points) | `"require": "<path/to/cjs/script>"` | `"import": "<path/to/esm/script>"`
-| interoperability | ESM->CJS: must use async `import()` | CJS->ESM: `import ... from './foo.cjs'` |
+| interoperability | ESM :arrow_right: CJS: must use async `import()` | CJS :arrow_right: ESM: `import ... from './foo.cjs'` |
 
 ## References
 
