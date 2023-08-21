@@ -54,4 +54,4 @@ See [esm-vs-cjs](https://github.com/flowup/quality-metrics-cli/compare/main...cj
   - this is why `test` target depends on `build` targets (automated with Nx task dependencies)
 - `import.meta.url` used to resolve config files relative to CWD
 - [Jiti](https://github.com/unjs/jiti) used to import TypeScript files
-  - problematic when importing `lighthouse`, because Jiti executes in CommonJS - hackfixed via custom Babel plugin ([plugin handbook](https://github.com/jamiebuilds/babel-handbook/blob/master/translations/en/plugin-handbook.md) and [AST Explorer](https://astexplorer.net/) where incredibly useful, BTW)
+  - problematic when importing `lighthouse`, because Jiti executes in CommonJS - hackfixed via custom Babel plugin ([plugin handbook](https://github.com/jamiebuilds/babel-handbook/blob/master/translations/en/plugin-handbook.md) and [AST Explorer](https://astexplorer.net/) were incredibly useful, BTW)
