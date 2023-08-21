@@ -51,7 +51,7 @@ See [esm-vs-cjs](https://github.com/flowup/quality-metrics-cli/compare/main...cj
 - Vitest used for testing, since unlike Jest it uses ESM
 - imports in JS configs (e.g. `import eslintPlugin from '@quality-metrics/eslint-plugin'`) enabled via NPM workspaces
   - automatically create symlinks in `node_modules/` for `dist/packages/*` on `npm install`
-  - this is why `test` target depends on `build` targets (automated in Nx)
+  - this is why `test` target depends on `build` targets (automated in Nx task dependencies)
 - `import.meta.url` used to resolve config files relative to CWD
 - [Jiti](https://github.com/unjs/jiti) used to import TypeScript files
   - problematic when importing `lighthouse`, because Jiti executes in CommonJS - hackfixed via custom Babel plugin
