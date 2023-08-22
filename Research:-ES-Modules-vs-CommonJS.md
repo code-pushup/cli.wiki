@@ -29,7 +29,7 @@ We've decided on using JavaScript config files. But this presents the problem wh
 - Jest runs as CommonJS, support for ESM experimental 
 - Vitest runs as ESM
 
-## POC
+## PoC
 
 See [esm-vs-cjs](https://github.com/flowup/quality-metrics-cli/compare/main...cjs-vs-esm) branch.
 
