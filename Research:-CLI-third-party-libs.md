@@ -149,4 +149,30 @@ const promise = executeProcess({
 
 ### Parsing and validating runner output
 
-zod
+Parsing with zod + [zod-error](https://www.npmjs.com/package/zod-error)
+
+
+### Virtual file system
+
+
+Problems to solve:
+- e2e-test CLI
+- provide dryRun features
+
+List VFS libraries for nodeJs we looked at:
+- [memory-fs](https://www.npmjs.com/package/memory-fs)
+- [vinyl](https://www.npmjs.com/package/vinyl-fs)
+- [fs-monkey](https://www.npmjs.com/package/fs-monkey)
+- [unionfs](https://www.npmjs.com/package/unionfs)
+- [mock-fs](https://www.npmjs.com/package/mock-fs)
+
+
+As we want to keep our architecture mostly un-influenced by the VFS we prefere to patch the filesystem, not provide a replacement. vinyl, unionfs, memory-fs are not patching so we exclude them.
+
+|. Package. | Deps | Docs.   | Support | NPM installs | Bundle Size | GitHub Stars | OS Support |
+|-----------|------|---------|---------|--------------|-------------|--------------|------------|
+| fs-monkey | 0    | good    | ???     | 20M+ weekly  | 8.4kB       | ~100         | all        |
+| mock-fs   | 0    | good    | ???     | 2M+ weekly   | 27.1kB      | ~900         | all        |
+
+
+
