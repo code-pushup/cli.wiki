@@ -171,8 +171,8 @@ As we want to keep our architecture mostly un-influenced by the VFS we prefere t
 
 |. Package. | Deps | Docs.   | Support | NPM installs | Bundle Size | GitHub Stars | OS Support |
 |-----------|------|---------|---------|--------------|-------------|--------------|------------|
-| fs-monkey | 0    | good    | ???     | 20M+ weekly  | 8.4kB       | ~100         | all        |
-| mock-fs   | 0    | good    | ???     | 2M+ weekly   | 27.1kB      | ~900         | all        |
+| fs-monkey | 0    | todo    | ???     | 20M+ weekly  | 8.4kB       | ~100         | all        |
+| mock-fs   | 0    | todo    | ???     | 2M+ weekly   | 27.1kB      | ~900         | all        |
 
 
 
