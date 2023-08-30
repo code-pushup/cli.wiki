@@ -174,5 +174,9 @@ As we want to keep our architecture mostly un-influenced by the VFS we prefere t
 | fs-monkey | lots | todo    | ???     | 12M+ weekly  | 8.4kB       | ~100         | all        |
 | mock-fs   | lots | todo    | ???     | 651k+ weekly | 27.1kB      | ~900         | all        |
 
+Testing:
+https://stackoverflow.com/questions/74841423/how-to-mock-file-system-with-memfs-in-nodejs
+
+DryRun:
 
 
