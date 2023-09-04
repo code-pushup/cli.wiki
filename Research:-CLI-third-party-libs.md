@@ -149,8 +149,63 @@ const promise = executeProcess({
 
 ### Parsing and validating runner output
 
-Parsing with zod + [zod-error](https://www.npmjs.com/package/zod-error)
+As a parser and type generator we use [zod](https://www.npmjs.com/package/zod).
 
+A downside of zod is, it has hard to read error messages.
+
+Example of the issue:
+
+```ts
+Error message:
+
+ZodError: [
+  {
+    "code": "invalid_type",
+    "expected": "number",
+    "received": "nan",
+    "path": [
+      "parallel"
+    ],
+    "message": "Expected number, received nan"
+  }
+]
+```
+
+A better readable error message could be generated with [zod-error](https://www.npmjs.com/package/zod-error).
+
+```ts
+import { generateErrorMessage, ErrorMessageOptions } from 'zod-error';
+import { z } from 'zod';
+
+enum Color {
+  Red = 'Red',
+  Blue = 'Blue',
+}
+
+const options: ErrorMessageOptions = {
+  delimiter: {
+    error: ' 🔥 ',
+  },
+  transform: ({ errorMessage, index }) => `Error #${index + 1}: ${errorMessage}`,
+};
+
+const schema = z.object({
+  color: z.nativeEnum(Color),
+  shape: z.string(),
+  size: z.number().gt(0),
+});
+
+const data = {
+  color: 'Green',
+  size: -1,
+};
+
+const result = schema.safeParse(data);
+if (!result.success) {
+  const errorMessage = generateErrorMessage(result.error.issues, options);
+  throw new Error(errorMessage);
+}
+```
 
 ### Virtual file system
 
@@ -165,6 +220,7 @@ List VFS libraries for nodeJs we looked at:
 - [fs-monkey](https://www.npmjs.com/package/fs-monkey)
 - [unionfs](https://www.npmjs.com/package/unionfs)
 - [mock-fs](https://www.npmjs.com/package/mock-fs)
+- [Tree form Nx](https://github.com/nrwl/nx/blob/master/packages/nx/src/generators/tree.spec.ts)
 
 
 As we want to keep our architecture mostly un-influenced by the VFS we prefere to patch the filesystem, not provide a replacement. vinyl, unionfs, memory-fs are not patching so we exclude them.
@@ -174,9 +230,8 @@ As we want to keep our architecture mostly un-influenced by the VFS we prefere t
 | fs-monkey | lots | todo    | ???     | 12M+ weekly  | 8.4kB       | ~100         | all        |
 | mock-fs   | lots | todo    | ???     | 651k+ weekly | 27.1kB      | ~900         | all        |
 
-Testing:
-https://stackoverflow.com/questions/74841423/how-to-mock-file-system-with-memfs-in-nodejs
 
-DryRun:
+**Testing in vitest:**  
+https://github.com/flowup/quality-metrics-cli/commit/3aa29409a45536e258d05ea3e37d693a3c403fe5
 
 
