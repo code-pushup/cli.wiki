@@ -78,6 +78,10 @@ Not to be confused with "group" in Lighthouse CI terminology, which just defines
 Examples:
 - default Lighthouse category (e.g. `performance` or `accessibility`)
 
+## Report
+
+The output of running CLI with a given config for a given commit. Contains metadata and results for all plugins, categories, audits, etc.
+
 ## Budget
 
 Defines assertion rules in the [core config](#core-config), which may cause the analysis to fail if certain thresholds aren't met. References [audits](#audit), [groups](#group) or [categories](#category), and defines some limit for each - either as a **minimum score**, **maximum numeric value**, or **maximum number of issues (of some minimum severity)**.
