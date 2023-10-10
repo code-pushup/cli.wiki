@@ -43,6 +43,8 @@ Flexibility & Features:
 While both libraries offer a robust set of features for command-line parsing, yargs tends to be more feature-rich and offers a more flexible API. It is often praised for its detailed help output and advanced parsing capabilities. 
 Nx uses yargs under the hood and had a re evaluation of the CLI wrapped a year ago and stayed with yargs.
 
+A clear problem with yarg's is the testing and error messages.
+
 
 ## Terminal color
 
