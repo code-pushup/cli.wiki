@@ -72,6 +72,8 @@ As a lightweight alternative, kleur does handle coloring across platforms, but m
 kleur is juner (maybe more modern stack), but imo the OS support and gracefulness to not existing features wins.
 
 
+@TODO update for https://github.com/jaywcjlove/colors-cli
+
 ## Stdout layout & formating
 
 [cliui](https://www.npmjs.com/package/cliui)
