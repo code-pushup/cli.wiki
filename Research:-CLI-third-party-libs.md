@@ -237,5 +237,3 @@ As we want to keep our architecture mostly un-influenced by the VFS we prefere t
 
 **Testing in vitest:**  
 https://github.com/flowup/quality-metrics-cli/commit/3aa29409a45536e258d05ea3e37d693a3c403fe5
-
-
