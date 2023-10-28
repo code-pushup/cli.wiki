@@ -76,7 +76,9 @@ kleur is juner (maybe more modern stack), but imo the OS support and gracefulnes
 
 ## Stdout layout & formating
 
-[cliui](https://www.npmjs.com/package/cliui)
+- [cliui](https://www.npmjs.com/package/cliui)
+- [cli-table3](https://www.npmjs.com/package/cli-table3)
+- [@poppinss/cliui](https://github.com/poppinss/cliui#readme)
 
 
 ## Reporting progress of long running async tasks
@@ -238,6 +240,8 @@ As we want to keep our architecture mostly un-influenced by the VFS we prefere t
 |-----------|------|---------|---------|--------------|-------------|--------------|------------|
 | fs-monkey | lots | todo    | ???     | 12M+ weekly  | 8.4kB       | ~100         | all        |
 | mock-fs   | lots | todo    | ???     | 651k+ weekly | 27.1kB      | ~900         | all        |
+
+
 
 
 **Testing in vitest:**  
