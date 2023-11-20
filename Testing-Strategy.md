@@ -23,6 +23,9 @@ On this project, we distinguish three types of functional tests by scope - unit 
 - These tests are located in a separate project `cli-e2e` and their test files have the `.e2e.test.ts` suffix.
 - Run all E2E tests via `npx nx run cli-e2e:e2e`.
 
+## Mocks
+TBD
+
 ## Test quality
 
 ### ESLint rules
