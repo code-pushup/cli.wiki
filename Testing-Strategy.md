@@ -2,7 +2,7 @@
 In this document, the way we test Code PushUp is covered and guidelines are included.
 
 ## Test suites
-On this project, we distinguish three types of functional tests by scope - unit tests, integration tests and E2E tests.
+On this project, we distinguish three types of functional tests by scope - unit tests, integration tests and E2E tests. All tests are written in [Vitest](https://vitest.dev/).
 
 ### Unit tests
 - Their scope refers to an isolated unit of code.
@@ -22,6 +22,19 @@ On this project, we distinguish three types of functional tests by scope - unit 
 - Test the whole CLI application and use actual deployed environment.
 - These tests are located in a separate project `cli-e2e` and their test files have the `.e2e.test.ts` suffix.
 - Run all E2E tests via `npx nx run cli-e2e:e2e`.
+
+## Test quality
+
+### ESLint rules
+In order to ensure the quality of our test code, we have a set of ESLint rules in place for our test files. You may find them [here](https://github.com/code-pushup/cli/blob/main/.eslintrc.json#L237).
+
+Run ESLint on a specific package via `npx nx run <package>:lint`.
+
+### Code coverage
+We use [codecov](https://codecov.io/) to measure the ratio of Code PushUp logic executed within our test suites. The code coverage is measured for unit and integration tests only (E2E tests only test critical happy paths).
+
+### Good practices
+TBD
 
 ## Testing strategy for third parties
 
