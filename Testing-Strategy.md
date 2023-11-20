@@ -29,10 +29,11 @@ TBD
 ## Test quality
 
 ### ESLint rules
-In order to ensure the quality of our test code, we have a set of ESLint rules in place for our test files. We use our own set of ESLint rules which can be found and reused from [here[(https://github.com/code-pushup/eslint-config). The test rules can be found [here](https://github.com/code-pushup/cli/blob/main/.eslintrc.json#L237).
-TODO: Update to refer to `code-pushup/eslint-config`.
+In order to ensure the quality of our test code, we have a set of ESLint rules in place for our test files. We use our own set of ESLint rules which can be found and reused from [here](https://github.com/code-pushup/eslint-config). The test rules can be found [here](https://github.com/code-pushup/cli/blob/main/.eslintrc.json#L237).
 
 Run ESLint on a specific package via `npx nx run <package>:lint`.
+
+TODO: Update to refer to `code-pushup/eslint-config`.
 
 ### Code coverage
 We use [codecov](https://codecov.io/) to measure the ratio of Code PushUp logic executed within our test suites. The code coverage is measured for unit and integration tests only (E2E tests only test critical happy paths).
