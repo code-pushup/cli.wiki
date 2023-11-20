@@ -29,6 +29,7 @@ TBD
 ## Test quality
 
 ### ESLint rules
+[![CI](https://github.com/code-pushup/cli/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/code-pushup/cli/actions/workflows/ci.yml?query=branch%3Amain)
 In order to ensure the quality of our test code, we have a set of ESLint rules in place for our test files. We use our own set of ESLint rules which can be found and reused from [here](https://github.com/code-pushup/eslint-config). The test rules can be found [here](https://github.com/code-pushup/cli/blob/main/.eslintrc.json#L237).
 
 Run ESLint on a specific package via `npx nx run <package>:lint`.
@@ -36,6 +37,7 @@ Run ESLint on a specific package via `npx nx run <package>:lint`.
 TODO: Update to refer to `code-pushup/eslint-config`.
 
 ### Code coverage
+[![codecov](https://codecov.io/gh/code-pushup/cli/branch/main/graph/badge.svg?token=Y7V489JZ4A)](https://codecov.io/gh/code-pushup/cli)
 We use [codecov](https://codecov.io/) to measure the ratio of Code PushUp logic executed within our test suites. The code coverage is measured for unit and integration tests only (E2E tests only test critical happy paths). The code coverage trends may be found [here](https://app.codecov.io/gh/code-pushup/cli).
 
 ### Good practices
