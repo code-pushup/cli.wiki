@@ -2,7 +2,7 @@
 In this document, the way we test Code PushUp is covered and guidelines are included.
 
 ## Test suites
-On this project, we distinguish three types of functional tests by scope - unit tests, integration tests and E2E tests. All tests are written in [Vitest](https://vitest.dev/).
+On this project, we distinguish three types of functional tests by scope - unit tests, integration tests and E2E tests. All tests are written using [Vitest](https://vitest.dev/).
 
 ### Unit tests
 - Their scope refers to an isolated unit of code.
