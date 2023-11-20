@@ -1,6 +1,28 @@
-# Testing Setup
+# Test strategy
+In this document, the way we test Code PushUp is covered and guidelines are included.
 
-## Testing strategies
+## Test suites
+On this project, we distinguish three types of functional tests by scope - unit tests, integration tests and E2E tests.
+
+### Unit tests
+- Their scope refers to an isolated unit of code.
+- Aim to only test the internal logic and use mock where needed in order to narrow down the testing scope (file system and other).
+- These tests are located next to their production code counterpart and have the `.unit.test.ts` suffix.
+- One can run unit tests for a given package via `npx nx run <package>:unit-test`
+- One can run all unit tests via `npx nx run-many -t unit-test`
+
+### Integration tests
+- Their scope refers to a bigger unit of code in isolation or an integration with a 3rd-party tool.
+- Aim to test the output of the unit as a whole. When communicating with a 3rd-party tool, only tests its usage in CodePushup.
+- These tests are also located next to their production code counterpart and have the `.integration.test.ts` suffix.
+- Run unit tests for a given package via `npx nx run <package>:integration-test`
+- Run all unit tests via `npx nx run-many -t integration-test`
+
+### End-to-end tests
+- Test the whole CLI application and use actual deployed environment.
+- These tests are located in a separate project `cli-e2e` and their test files have the `.e2e.test.ts` suffix.
+- Run all E2E tests via `npx nx run cli-e2e:e2e`.
+
 ## Testing strategy for third parties
 
 If the architecture allows it try to aim for a overload.
