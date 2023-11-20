@@ -17,4 +17,4 @@
 - [ES Modules vs CommonJS](https://github.com/code-pushup/cli/wiki/Research:-ES-Modules-vs-CommonJS)
 
 ## 🧪 Testing
-- [testing strategy]()
+- [testing strategy](https://github.com/code-pushup/cli/wiki/Testing-Strategy)
