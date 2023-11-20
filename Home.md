@@ -15,3 +15,6 @@
 - [plugin interface draft](https://github.com/code-pushup/cli/wiki/Plugin-interface-draft)
 - [3rd party libs](https://github.com/code-pushup/cli/wiki/Research:-CLI-third-party-libs)
 - [ES Modules vs CommonJS](https://github.com/code-pushup/cli/wiki/Research:-ES-Modules-vs-CommonJS)
+
+## 🧪 Testing
+- [testing strategy]()
