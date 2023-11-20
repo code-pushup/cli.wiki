@@ -36,7 +36,7 @@ Run ESLint on a specific package via `npx nx run <package>:lint`.
 TODO: Update to refer to `code-pushup/eslint-config`.
 
 ### Code coverage
-We use [codecov](https://codecov.io/) to measure the ratio of Code PushUp logic executed within our test suites. The code coverage is measured for unit and integration tests only (E2E tests only test critical happy paths).
+We use [codecov](https://codecov.io/) to measure the ratio of Code PushUp logic executed within our test suites. The code coverage is measured for unit and integration tests only (E2E tests only test critical happy paths). The code coverage trends may be found [here](https://app.codecov.io/gh/code-pushup/cli).
 
 ### Good practices
 TBD
