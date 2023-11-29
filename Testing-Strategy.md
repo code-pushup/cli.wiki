@@ -43,6 +43,9 @@ We use [codecov](https://codecov.io/) to measure the ratio of Code PushUp logic 
 
 The code coverage trends may be found [here](https://app.codecov.io/gh/code-pushup/cli).
 
+## Error handling
+TBD (toThrow, console.error, exitProcess)
+
 ## Good practices
 TBD
 
