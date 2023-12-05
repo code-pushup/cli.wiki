@@ -22,7 +22,14 @@ On this project, we distinguish three types of functional tests by scope - unit 
 - These tests are located in a separate project `cli-e2e` and their test files have the `.e2e.test.ts` suffix.
 - Run all E2E tests via `npx nx run cli-e2e:e2e`.
 
-# Mocks
+# Testing utilities
+In order to keep the maintenance cost lower, there is a package dedicated to testing utilities called `testing-utils`. Any fixtures, helper functions, constants or mocks usable by multiple tests should be added here.
+
+The folder structure should be `fixtures` for fixed data or examples and `utils` for utility functions.
+
+The exception to this may be a utility which is applicable only to the current package. In this case, each package shall use the `mocks` folder to mirror the hierarchy of the `testing-utils` - fixtures go into `fixtures` subfolder and functions into `utils` subfolder. TypeScript is set up to include this folder only for its test configuration.
+
+## Mocking
 Each test suite has a predefined set of setup files which mock appropriate parts of the logic. These mock setups may be found in the `setup` folder of the `testing-utils` library (see [here](https://github.com/code-pushup/cli/tree/main/testing-utils/src/lib/setup)).
 
 One may apply them inside `vitest.(unit|integration|e2e).config.ts` in the following way:
