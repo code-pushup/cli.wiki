@@ -430,9 +430,9 @@ In order to upload the report to the portal, you'll need to have access to an or
 ### Creating an API key
 
 1. Sign in with your work email address to [Code PushUp portal in staging](https://quality-metrics-staging.web.app/). You should then see organizations where you're email or domain has been whitelisted, along with their projects.
-2. Select any project in your organization and go to _Settings_ (menu in top-right corner):   
+2. Select any project in your organization and go to _Settings_ (menu in top-right corner):  
    ![portal screenshot - menu with Settings](https://github.com/code-pushup/cli/assets/34691111/0b215cd8-9ceb-46b3-bc54-52aca07f32e0)
-3. Click _Create API key_, give it a name, expiration and choose _read/write_ permissions.   
+3. Click _Create API key_, give it a name, expiration and choose _read/write_ permissions.  
    ![portal screenshot - new API key dialog](https://github.com/code-pushup/cli/assets/34691111/ac944db1-6a73-4d2b-977e-63061869463a)
 4. Copy the generated API key to your clipboard and store it securely for later use.
 
@@ -459,11 +459,14 @@ const config: CoreConfig = {
 };
 ```
 
-Then set the `CP_API_KEY` environment variable to the value you creating earlier and run the `upload` command (will look for `.code-pushup/report.json` file):
+Then set the `CP_API_KEY` environment variable to the value you created earlier and run the `upload` command (will look for `.code-pushup/report.json` file):
 
 ```sh
 CP_API_KEY=... npx code-pushup upload --config code-pushup.config.ts
 ```
+
+> [!WARNING]
+> The latest commit for which you created has to be pushed to remote, other the upload will fail because it can't verify the commit exists.
 
 ## CI automation
 
