@@ -1,5 +1,3 @@
-# Code PushUp integration guide for Nx monorepos
-
 This is a guide for how to integrate Code PushUp CLI and ESLint plugin in an Nx monorepo, and how to automatically upload reports to portal's staging environment.
 
 > [!WARNING]
