@@ -365,7 +365,7 @@ Now that we have our ESLint configs ready, we can install [`@code-pushup/cli`](h
    export default config;
    ```
 
-3. Add `.code-pushup` directory to `.gitignore` file.
+3. Add `.code-pushup` directory to your `.gitignore` file.
 
 4. Collect a first report (be patient, it may take a while):
 
@@ -395,8 +395,9 @@ The configuration above will run ESLint on every project in the monorepo at once
    };
    ```
 
-   - This will lint only this project and projects it depends on.
-   - If you wish to target multiple projects as entry points (e.g. 2 different applications), create a `code-pushup.config.ts` for each of these projects.
+   This will lint only this project and projects it depends on.
+
+   If you wish to target multiple projects as entry points (e.g. 2 different applications), create a `code-pushup.config.ts` for each of these projects.
 
 2. Create a `code-pushup.config.ts` for each project you want to lint and use:
 
@@ -418,8 +419,92 @@ The configuration above will run ESLint on every project in the monorepo at once
    };
    ```
 
-   - This will produce individual reports for each project, but they won't be combined in portal at all.
+   This will produce individual reports for each project, but they won't be combined in portal at all.
 
 If you decide to use multiple `code-pushup.config.ts` files, then you can still share common configuration by importing a root `code-pushup.preset.ts` (similar to Jest). And if you can create a custom `code-pushup` target using [`nx:run-commands` executor](https://nx.dev/nx-api/nx/executors/run-commands) in order to use with `nx affected` and `nx run-many`.
 
 </details>
+
+## Upload to portal
+
+In order to upload the report to the portal, you'll need to have access to an organization in the staging environment.
+
+### Creating an API key
+
+1. Sign in with your work email address to [Code PushUp portal in staging](https://quality-metrics-staging.web.app/). You should then see organizations where you're email or domain has been whitelisted, along with their projects.
+2. Select any project in your organization and go to _Settings_ (menu in top-right corner):   
+   ![portal screenshot - menu with Settings](https://github.com/code-pushup/cli/assets/34691111/0b215cd8-9ceb-46b3-bc54-52aca07f32e0)
+3. Click _Create API key_, give it a name, expiration and choose _read/write_ permissions.   
+   ![portal screenshot - new API key dialog](https://github.com/code-pushup/cli/assets/34691111/ac944db1-6a73-4d2b-977e-63061869463a)
+4. Copy the generated API key to your clipboard and store it securely for later use.
+
+### Upload configuration
+
+In `code-pushup.config.ts`, add configuration for the `upload` command:
+
+```ts
+// optional, if you want to use .env file:
+// import 'dotenv/config';
+
+const config: CoreConfig = {
+  // ... plugins, categories, etc. ...
+  upload: {
+    // portal API for staging environment
+    server: 'https://portal-api-r6nh2xm7mq-ez.a.run.app/graphql',
+    // API key you created earlier, but use environment variable to keep it secret
+    apiKey: process.env.CP_API_KEY!,
+    // replace with the slug of your organization
+    organization: 'code-pushup',
+    // replace with the slug of your project
+    project: 'cli',
+  },
+};
+```
+
+Then set the `CP_API_KEY` environment variable to the value you creating earlier and run the `upload` command (will look for `.code-pushup/report.json` file):
+
+```sh
+CP_API_KEY=... npx code-pushup upload --config code-pushup.config.ts
+```
+
+## CI automation
+
+Add the API key you created earlier to your CI's secrets manager (e.g. as a [GitHub Actions secret](https://docs.github.com/en/actions/security-guides/using-secrets-in-github-actions)).
+
+Run `npx code-pushup autorun` as a shell script in a CI job that's triggered on push. For GitHub Actions, it should look something like this:
+
+```yml
+name: Code PushUp
+
+on: push
+
+jobs:
+  code_pushup:
+    runs-on: ubuntu-latest
+    name: Code PushUp
+    steps:
+      # prerequisites
+      - name: Checkout repository
+        uses: actions/checkout@v3
+      - name: Set up Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: 18
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      # Code PushUp command
+      - name: Collect and upload Code PushUp report
+        run: npx code-pushup autorun --config=code-pushup.config.ts
+        env:
+          # provide secret as environment variable
+          CP_API_KEY: ${{ secrets.CP_API_KEY }}
+          # add other options as needed
+          NODE_OPTIONS: --max-old-space-size=8192
+      # optional extra step if you want to preserve report.json, report.md
+      - name: Save report files as workflow artifact
+        uses: actions/upload-artifact@v3
+        with:
+          name: code-pushup-report
+          path: .code-pushup/
+```
