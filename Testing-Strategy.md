@@ -22,6 +22,12 @@ On this project, we distinguish three types of functional tests by scope - unit 
 - These tests are located in a separate project `cli-e2e` and their test files have the `.e2e.test.ts` suffix.
 - Run all E2E tests via `npx nx run cli-e2e:e2e`.
 
+# Automation
+The test suites are automatically run within the CI workflow in the following scenarios:
+- All affected tests shall be run inside a pull request for all major OS (Linux, Windows, MacOS) (see [here](https://github.com/code-pushup/cli/actions/workflows/ci.yml)).
+- Each affected test suite shall have its linter run inside a pull request.
+- All tests are run on one platform after a pull request is merged to update the code coverage (see [here](https://github.com/code-pushup/cli/actions/workflows/code-coverage.yml)).
+
 # Testing utilities
 In order to keep the maintenance cost lower, there is a package dedicated to testing utilities called `testing-utils`. Any fixtures, helper functions, constants or mocks usable by multiple tests should be added here.
 
