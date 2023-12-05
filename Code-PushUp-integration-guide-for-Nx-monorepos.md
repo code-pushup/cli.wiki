@@ -14,13 +14,13 @@ Code PushUp provides several recommended ESLint presets in the [`@code-pushup/es
 >
 > Note that you can either extend a config for your entire monorepo in the root `.eslintrc.json`, or only extend it in a specific project's `.eslintrc.json` instead. This may be useful when your monorepo is more diverse, e.g. only front-end projects would extend `@code-pushup/eslint-config/angular`, but a back-end project would extend `@code-pushup/eslint-config/node` instead, while `@code-pushup/eslint-config/typescript` would be extended globally.
 
-<details open>
+<details>
 <summary><b>Example for Nx monorepo using Angular, Jest and Cypress</b></summary>
 
-1. Install peer dependencies as required (for more info, see setup docs):
+1. Install peer dependencies as required (for more info, see each config's setup docs):
 
    ```sh
-   npm i -D eslint-plugin-{deprecation,functional@latest,import,no-secrets,promise,rxjs,sonarjs,unicorn@48}
+   npm i -D eslint-plugin-{cypress,deprecation,functional@latest,jest,import,no-secrets,promise,rxjs,sonarjs,unicorn@48}
    ```
 
 2. Install Code PushUp's ESLint config package:
@@ -56,7 +56,7 @@ Code PushUp provides several recommended ESLint presets in the [`@code-pushup/es
          }
        },
        {
-         "files": ["*.ts", "*.tsx"],
+         "files": ["*.ts", "*.tsx", ".html"], // <-- .html needed for Angular config, should also be included in project.json's lintFilePatterns
          "extends": [
            "plugin:@nx/typescript",
            // extend configs for TS files
@@ -318,3 +318,108 @@ process.exit(0);
 </details>
 
 Verify that `nx lint` now passes for all your projects.
+
+## Code PushUp CLI and ESLint plugin
+
+Now that we have our ESLint configs ready, we can install [`@code-pushup/cli`](https://github.com/code-pushup/cli/tree/main/packages/cli#readme) and [`@code-pushup/eslint-plugin`](https://github.com/code-pushup/cli/tree/main/packages/plugin-eslint#readme) and configure them to collect Code PushUp reports.
+
+1. Install NPM packages:
+
+   ```sh
+   npm i -D @code-pushup/{cli,eslint-plugin}
+   ```
+
+2. Create a `code-pushup.config.ts` file:
+
+   ```ts
+   import eslintPlugin, {
+     eslintConfigFromNxProjects,
+   } from '@code-pushup/eslint-plugin';
+   import type { CoreConfig } from '@code-pushup/models';
+
+   const config: CoreConfig = {
+     persist: {
+       outputDir: '.code-pushup',
+       filename: 'report',
+       format: ['json', 'md'],
+     },
+     plugins: [await eslintPlugin(await eslintConfigFromNxProjects())],
+     categories: [
+       {
+         slug: 'bug-prevention',
+         title: 'Bug prevention',
+         refs: [
+           { type: 'group', plugin: 'eslint', slug: 'problems', weight: 1 },
+         ],
+       },
+       {
+         slug: 'code-style',
+         title: 'Code style',
+         refs: [
+           { type: 'group', plugin: 'eslint', slug: 'suggestions', weight: 1 },
+         ],
+       },
+     ],
+   };
+
+   export default config;
+   ```
+
+3. Add `.code-pushup` directory to `.gitignore` file.
+
+4. Collect a first report (be patient, it may take a while):
+
+   ```sh
+   npx code-pushup collect --config code-pushup.config.ts
+   ```
+
+   Report summary will be printed to terminal, and two files should be created:
+
+   - `.code-pushup/report.json` (for upload),
+   - `.code-pushup/report.md` (full human-readable report).
+
+<details>
+<summary><i>Expand to see alternatives to running on all Nx projects at once</i></summary>
+The configuration above will run ESLint on every project in the monorepo at once. If you prefer to be more granular, then you have two other options:
+
+1. Use `eslintConfigFromNxProject` and specify the name of the project you wish to target.
+
+   ```ts
+   import eslintPlugin, {
+     eslintConfigFromNxProject,
+   } from '@code-pushup/eslint-plugin';
+
+   const config: CoreConfig = {
+     // ...
+     plugins: [await eslintPlugin(await eslintConfigFromNxProject('website'))],
+   };
+   ```
+
+   - This will lint only this project and projects it depends on.
+   - If you wish to target multiple projects as entry points (e.g. 2 different applications), create a `code-pushup.config.ts` for each of these projects.
+
+2. Create a `code-pushup.config.ts` for each project you want to lint and use:
+
+   ```ts
+   const config: CoreConfig = {
+     // ...
+     persist: {
+       // ...
+       outputDir: 'dist/apps/website',
+     },
+     plugins: [
+       await eslintPlugin({
+         // path to project's .eslintrc.json
+         eslintrc: 'apps/website/.eslintrc.json',
+         // same as lintFilePatterns in project.json
+         patterns: ['apps/website/**/*.ts', 'apps/website/**/*.html'],
+       }),
+     ],
+   };
+   ```
+
+   - This will produce individual reports for each project, but they won't be combined in portal at all.
+
+If you decide to use multiple `code-pushup.config.ts` files, then you can still share common configuration by importing a root `code-pushup.preset.ts` (similar to Jest). And if you can create a custom `code-pushup` target using [`nx:run-commands` executor](https://nx.dev/nx-api/nx/executors/run-commands) in order to use with `nx affected` and `nx run-many`.
+
+</details>
