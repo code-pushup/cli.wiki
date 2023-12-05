@@ -18,3 +18,6 @@
 
 ## 🧪 Testing
 - [testing strategy](https://github.com/code-pushup/cli/wiki/Testing-Strategy)
+
+## 🦮 Guides
+- [integration-guide-for-Nx-monorepos](https://github.com/code-pushup/cli/wiki/Code-PushUp-integration-guide-for-Nx-monorepos)
