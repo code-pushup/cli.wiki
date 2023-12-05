@@ -23,7 +23,22 @@ On this project, we distinguish three types of functional tests by scope - unit 
 - Run all E2E tests via `npx nx run cli-e2e:e2e`.
 
 # Mocks
-TBD
+Each test suite has a predefined set of setup files which mock appropriate parts of the logic. These mock setups may be found in the `setup` folder of the `testing-utils` library (see [here](https://github.com/code-pushup/cli/tree/main/testing-utils/src/lib/setup)). One may apply them inside `vitest.(unit|integration|e2e).config.ts` in the following way:
+
+```
+export default defineConfig({
+  // ...
+  test: {
+    // ...
+    setupFiles: [
+      // any setup files go here, e.g. for mocking the console
+      '../../testing-utils/src/lib/setup/console.mock.ts',
+    ],
+  },
+});
+```
+
+There is an additional file `reset.mocks.ts` which may be included in the `setupFiles` to automatically reset your mocks. It is located [here](https://github.com/code-pushup/cli/blob/main/testing-utils/src/lib/setup/reset.mocks.ts).
 
 # Test quality
 
