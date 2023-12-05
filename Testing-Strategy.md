@@ -79,7 +79,7 @@ TBD (toThrow, console.error, exitProcess)
 ## Good practices
 TBD
 
-# Testing strategy for third parties
+### Testing strategy for third parties
 
 If the architecture allows it try to aim for a overload.
 
