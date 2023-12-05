@@ -128,7 +128,7 @@ Code PushUp provides several recommended ESLint presets in the [`@code-pushup/es
 
 ### Nx `lint` in CI
 
-At this point, you probably have a lot of problems being reported. If `nx lint` is required check in CI, some way to temporarily disable the failing rules is needed. While the CI should pass, we still want those problems to reported to Code PushUp.
+At this point, you probably have a lot of problems being reported. If `nx lint` is a required check in CI, some way to temporarily disable the failing rules is needed. While the CI should pass, we still want those problems to be reported to Code PushUp.
 
 This can be achieved by renaming each project's `.eslintrc.json` to `code-pushup.eslintrc.json`, and creating a new `.eslintrc.json` per project which extends `./code-pushup.eslintrc.json` with additional overrides which turn off failing rules. You can copy-paste and run the [`eslint-to-code-pushup.mjs` script](https://github.com/code-pushup/cli/blob/main/tools/eslint-to-code-pushup.mjs) (also pasted below) to automate this for you. The result should look like [`packages/core/.eslintrc.json`](https://github.com/code-pushup/cli/blob/main/packages/core/.eslintrc.json) from the Code PushUp CLI repo, for example.
 
@@ -377,8 +377,8 @@ Now that we have our ESLint configs ready, we can install [`@code-pushup/cli`](h
    - `.code-pushup/report.md` (full human-readable report).
 
 <details>
-<summary><i>Expand to see alternatives to running on all Nx projects at once</i></summary>
-The configuration above will run ESLint on every project in the monorepo at once. If you prefer to be more granular, then you have two other options:
+<summary><i>Alternatives to linting all Nx projects at once</i></summary>
+The configuration above will run ESLint on every project in the monorepo in one go. If you prefer to be more granular, then you have two other options:
 
 1. Use `eslintConfigFromNxProject` and specify the name of the project you wish to target.
 
@@ -397,7 +397,7 @@ The configuration above will run ESLint on every project in the monorepo at once
 
    If you wish to target multiple projects as entry points (e.g. 2 different applications), create a `code-pushup.config.ts` for each of these projects.
 
-2. Create a `code-pushup.config.ts` for each project you want to lint and use:
+2. Create a `code-pushup.config.ts` for each project you want to lint, e.g.:
 
    ```ts
    const config: CoreConfig = {
@@ -417,9 +417,9 @@ The configuration above will run ESLint on every project in the monorepo at once
    };
    ```
 
-   This will produce individual reports for each project, but they won't be combined in portal at all.
+   This will produce individual reports for each project, each Nx project will be completely separated in the portal.
 
-If you decide to use multiple `code-pushup.config.ts` files, then you can still share common configuration by importing a root `code-pushup.preset.ts` (similar to Jest). And if you can create a custom `code-pushup` target using [`nx:run-commands` executor](https://nx.dev/nx-api/nx/executors/run-commands) in order to use with `nx affected` and `nx run-many`.
+If you decide to use multiple `code-pushup.config.ts` files, then you can still share common configuration by importing a root `code-pushup.preset.ts` (similar to Jest). And you can create a custom `code-pushup` target using [`nx:run-commands` executor](https://nx.dev/nx-api/nx/executors/run-commands) in order to use with `nx affected` and `nx run-many`.
 
 </details>
 
@@ -429,7 +429,7 @@ In order to upload the report to the portal, you'll need to have access to an or
 
 ### Creating an API key
 
-1. Sign in with your work email address to [Code PushUp portal in staging](https://quality-metrics-staging.web.app/). You should then see organizations where you're email or domain has been whitelisted, along with their projects.
+1. Sign in with your work email address to [Code PushUp portal in staging](https://quality-metrics-staging.web.app/). You should then see organizations where your email (or domain) has been whitelisted, along with their projects.
 2. Select any project in your organization and go to _Settings_ (menu in top-right corner):  
    ![portal screenshot - menu with Settings](https://github.com/code-pushup/cli/assets/34691111/0b215cd8-9ceb-46b3-bc54-52aca07f32e0)
 3. Click _Create API key_, give it a name, expiration and choose _read/write_ permissions.  
@@ -475,7 +475,7 @@ CP_API_KEY=... npx code-pushup upload --config code-pushup.config.ts
 ```
 
 > [!WARNING]
-> The latest commit for which you created has to be pushed to remote, other the upload will fail because it can't verify the commit exists.
+> The latest commit has to be pushed to remote, otherwise the upload will fail because it can't verify the commit exists.
 
 ## CI automation
 
