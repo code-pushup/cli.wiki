@@ -40,7 +40,7 @@ Each test suite has a predefined set of setup files which mock appropriate parts
 
 One may apply them inside `vitest.(unit|integration|e2e).config.ts` in the following way:
 
-```
+```typescript
 export default defineConfig({
   // ...
   test: {
