@@ -436,6 +436,15 @@ In order to upload the report to the portal, you'll need to have access to an or
    ![portal screenshot - new API key dialog](https://github.com/code-pushup/cli/assets/34691111/ac944db1-6a73-4d2b-977e-63061869463a)
 4. Copy the generated API key to your clipboard and store it securely for later use.
 
+### Creating a Code PushUp project (optional)
+
+> [!NOTE]
+> If your repository already has some project in the Code PushUp portal staging environment, then you may skip this section.
+
+If your repository is on GitHub, then the [_Code PushUp (staging)_ GitHub App](https://github.com/organizations/code-pushup/settings/apps/code-pushup-staging/installations) must be installed there, so that the portal has permissions to query for branches and commits.
+
+If the project doesn't yet exist in the staging database, it needs to be added to the organization and linked to the correct repository. This can be done in the portal repository with `npm run add-project` (requires `MONGODB_URI` environment variable with connection string for staging DB).
+
 ### Upload configuration
 
 In `code-pushup.config.ts`, add configuration for the `upload` command:
