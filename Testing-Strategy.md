@@ -69,6 +69,8 @@ TODO: Update to refer to `code-pushup/eslint-config`.
 ## Code coverage
 [![codecov](https://codecov.io/gh/code-pushup/cli/branch/main/graph/badge.svg?token=Y7V489JZ4A)](https://codecov.io/gh/code-pushup/cli)
 
+Code coverage is a metric that measures the percentage of lines of code run in automated tests. This is not to be confused with test coverage which aims to measure how much of the application logic based on business criteria is covered by tests.
+
 We use [codecov](https://codecov.io/) to measure the ratio of Code PushUp logic executed within our test suites. The code coverage is measured for unit and integration tests only (E2E tests only test critical happy paths).
 
 The code coverage trends may be found [here](https://app.codecov.io/gh/code-pushup/cli).
