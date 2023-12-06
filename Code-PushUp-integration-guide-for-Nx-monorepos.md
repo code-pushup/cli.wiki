@@ -8,7 +8,7 @@ This is a guide for how to integrate Code PushUp CLI and ESLint plugin in an Nx 
 Code PushUp provides several recommended ESLint presets in the [`@code-pushup/eslint-config`](https://github.com/code-pushup/eslint-config#readme) NPM package. It's a quick way of setting up a strict ESLint configuration, which can report a large amount of potential problems or code style suggestions in any codebase. The intention isn't to fix all the issues right away, but rather to start tracking them with Code PushUp.
 
 > [!TIP]
-> The configuration and setup will differ dependending on your tech stack. One example is given below, but refer to the [official `@code-pushup/eslint-config`](https://github.com/code-pushup/eslint-config#readme) what other configs are available and how to set them up.
+> The configuration and setup will differ dependending on your tech stack. One example is given below, but refer to the [official `@code-pushup/eslint-config` docs](https://github.com/code-pushup/eslint-config#readme) for what other configs are available and how to set them up.
 >
 > Note that you can either extend a config for your entire monorepo in the root `.eslintrc.json`, or only extend it in a specific project's `.eslintrc.json` instead. This may be useful when your monorepo is more diverse, e.g. only front-end projects would extend `@code-pushup/eslint-config/angular`, but a back-end project would extend `@code-pushup/eslint-config/node` instead, while `@code-pushup/eslint-config/typescript` would be extended globally.
 
