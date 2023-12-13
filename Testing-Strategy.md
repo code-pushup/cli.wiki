@@ -70,8 +70,8 @@ The one message that overlaps all the good practices is the optimisation for **D
 Now, that doesn't mean that DRY (Don't Repeat Yourself) doesn't have its place in the test code. It is a balance (see relevant article [here](https://stackoverflow.com/questions/6453235/what-does-damp-not-dry-mean-when-talking-about-unit-tests)). Here are some of our good practices based on the DRY principle:
 - There should **only be one test** that verifies a specific behaviour. That test should be implemented for the **smallest unit** possible where the use case is testable.
 - If the same function or flow is tested with different sets of inputs (most of the implementation is the same), **dynamic testing** (`it.each`) should be used.
-- Reusable testing utilities should live in `testing-utils`, see [Testing utilities section](#testing-utilities).
-- Shared setup should be configured in a vitest configuration file, see [Mocking section](##mocking).
+- Reusable testing utilities should live in `testing-utils`, see [Testing utilities](#testing-utilities) section.
+- Shared setup should be configured in a vitest configuration file, see [Mocking](#mocking) section.
 
 ## ESLint rules
 [![CI](https://github.com/code-pushup/cli/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/code-pushup/cli/actions/workflows/ci.yml?query=branch%3Amain)
