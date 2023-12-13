@@ -36,7 +36,7 @@ The folder structure should be `fixtures` for fixed data or examples and `utils`
 The exception to this may be a utility which is applicable only to the current package. In this case, each package shall use the `mocks` folder to mirror the hierarchy of the `testing-utils` - fixtures go into `fixtures` subfolder and functions into `utils` subfolder. TypeScript is set up to include this folder only for its test configuration.
 
 ## Mocking
-Each test suite has a predefined set of setup files which mock appropriate parts of the logic. These mock setups may be found in the `setup` folder of the `testing-utils` library (see [here](https://github.com/code-pushup/cli/tree/main/testing-utils/src/lib/setup)).
+Each test suite has a predefined set of setup files which mock appropriate parts of the logic. These mock setups may be found in the [setup](https://github.com/code-pushup/cli/tree/main/testing-utils/src/lib/setup) folder of the `testing-utils` library.
 
 One may apply them inside `vitest.(unit|integration|e2e).config.ts` in the following way:
 
@@ -53,7 +53,7 @@ export default defineConfig({
 });
 ```
 
-There is an additional file `reset.mocks.ts` which may be included in the `setupFiles` to automatically reset your mocks. It is located [here](https://github.com/code-pushup/cli/blob/main/testing-utils/src/lib/setup/reset.mocks.ts).
+There is an additional file [reset.mocks.ts](https://github.com/code-pushup/cli/blob/main/testing-utils/src/lib/setup/reset.mocks.ts) which may be included in the `setupFiles` to automatically reset your mocks.
 
 # Test quality
 
