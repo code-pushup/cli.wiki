@@ -59,7 +59,7 @@ There is an additional file `reset.mocks.ts` which may be included in the `setup
 
 ## Good practices
 The one message that overlaps all the good practices is the optimisation for **DAMP** (Descriptive and Meaningful Phrases). In test code, most time is spent by reading it and maintaining it. Your test code is most likely to be looked at by other people than yourself. Therefore, the most important quality of your test code is **readability**. The following principles should be followed when writing tests:
-- The **test description** should clearly define the use case for which the test was written (no `should return correct data`).
+- The **test description** should clearly define the **use case** for which the test was written (no `should return correct data`). It should not merely describe the implementation (no `when X is set to true, Y is returned`).
 - The test implementation should **cover the defined use case** (and only that use case) in an **expected** way. This means no need for investigation of what the test is doing - it should be obvious.
 - A test should only focus on and verify **relevant** parts of a given use case.
 - The **test flow** should be **linear** (no loops or conditionals) and one should be able to **read it from top to bottom** without having to scroll around or look into other files too much.
