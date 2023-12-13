@@ -6,20 +6,20 @@ On this project, we distinguish three types of functional tests by scope - unit 
 ## Unit tests
 - Their scope refers to an isolated unit of code.
 - Aim to only test the internal logic and use mock where needed in order to narrow down the testing scope (file system and other).
-- These tests are located next to their production code counterpart and have the `.unit.test.ts` suffix.
+- These tests are located **next to their production code counterpart** and have the `.unit.test.ts` suffix.
 - One can run unit tests for a given package via `npx nx run <package>:unit-test`
 - One can run all unit tests via `npx nx run-many -t unit-test`
 
 ## Integration tests
 - Their scope refers to a bigger unit of code in isolation or an integration with a 3rd-party tool.
 - Aim to test the output of the unit as a whole. When communicating with a 3rd-party tool, only tests its usage in CodePushup.
-- These tests are also located next to their production code counterpart and have the `.integration.test.ts` suffix.
+- These tests are also located **next to their production code counterpart** and have the `.integration.test.ts` suffix.
 - Run unit tests for a given package via `npx nx run <package>:integration-test`
 - Run all unit tests via `npx nx run-many -t integration-test`
 
 ## End-to-end tests
 - Test the whole CLI application and use actual deployed environment.
-- These tests are located in a separate project `cli-e2e` and their test files have the `.e2e.test.ts` suffix.
+- These tests are located in a **separate project** `cli-e2e` and their test files have the `.e2e.test.ts` suffix.
 - Run all E2E tests via `npx nx run cli-e2e:e2e`.
 
 # Automation
@@ -79,7 +79,14 @@ The code coverage trends may be found [here](https://app.codecov.io/gh/code-push
 TBD (toThrow, console.error, exitProcess)
 
 ## Good practices
-TBD
+The one message that overlaps all the good practices is the optimisation for DAMP (Descriptive and Meaningful Phrases). In test code, most time is spent by reading it and maintaining it. Your test code is most likely to be looked at by other people than yourself. Therefore, the most important quality of your test code is **readability**:
+- The **test description** should clearly define the use case for which the test was written.
+- The test implementation should **cover the defined use case** (and only that use case) in an **expected** way. This means no need for investigation of what the test is doing - it should be obvious.
+- The test should be implemented for the **smallest unit** possible where the use case is testable and focus only on the **relevant** parts of the use case.
+- The **test flow** should be **linear** (no loops or conditionals) and one should be able to read it from top to bottom without having to scroll around or look into other files too much.
+- If it is necessary to use variables or helper functions, their name should be self-explanatory and clearly state the nature of the entity (no 'mock()').
+- **Realistic values** should be used (no 'mock-data' or similar). The test should tell a story which involves an actual user interacting with the application.
+
 
 ### Testing strategy for third parties
 
