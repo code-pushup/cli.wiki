@@ -63,7 +63,7 @@ The one message that overlaps all the good practices is the optimisation for **D
 - The test implementation should **cover the defined use case** (and only that use case) in an **expected** way. This means no need for investigation of what the test is doing - it should be obvious.
 - A test should only focus on and verify **relevant** parts of a given use case.
 - The **test flow** should be **linear** (no loops or conditionals) and one should be able to **read it from top to bottom** without having to scroll around or look into other files too much.
-- A test knows which values it needs to pass. Using too many helper variables and functions can **obscure the logic and coverage** and increases the time necessary to understand the test. So don't be afraid to use **explicit** values.
+- Use **explicit** values. A test knows which exact values it uses. Using too many helper variables and functions can **obscure the logic and coverage** and increases the time necessary to understand the test.
 - If it is necessary to use variables or helper functions, their name should be **self-explanatory** (no `mock()`). The **nature** of the entity should also be clear (refrain from using names similar to production code).
 - **Realistic values** should be used (no `mock-data` or similar). The test should tell a story which involves an actual user interacting with the application.
 
