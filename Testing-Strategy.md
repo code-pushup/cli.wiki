@@ -57,10 +57,23 @@ There is an additional file `reset.mocks.ts` which may be included in the `setup
 
 # Test quality
 
+## Good practices
+The one message that overlaps all the good practices is the optimisation for DAMP (Descriptive and Meaningful Phrases). In test code, most time is spent by reading it and maintaining it. Your test code is most likely to be looked at by other people than yourself. Therefore, the most important quality of your test code is **readability**:
+- The **test description** should clearly define the use case for which the test was written (no 'should return correct data').
+- The test implementation should **cover the defined use case** (and only that use case) in an **expected** way. This means no need for investigation of what the test is doing - it should be obvious.
+- A test should only focus on and verify **relevant** parts of a given use case.
+- The **test flow** should be **linear** (no loops or conditionals) and one should be able to **read it from top to bottom** without having to scroll around or look into other files too much.
+- If it is necessary to use variables or helper functions, their name should be self-explanatory and clearly state the nature of the entity (no 'mock()').
+- **Realistic values** should be used (no 'mock-data' or similar). The test should tell a story which involves an actual user interacting with the application.
+
+Now, that doesn't mean that DRY doesn't have its place in the test code. It is a balance (see relevant article [here](https://stackoverflow.com/questions/6453235/what-does-damp-not-dry-mean-when-talking-about-unit-tests)). Here are good practices based on the DRY principle:
+- There should **only be one test** that verifies a specific behaviour. That test should be implemented for the **smallest unit** possible where the use case is testable.
+- If the same function or flow is tested with different sets of inputs (most of the implementation is the same), dynamic testing (`it.each`) should be used.
+
 ## ESLint rules
 [![CI](https://github.com/code-pushup/cli/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/code-pushup/cli/actions/workflows/ci.yml?query=branch%3Amain)
 
-In order to ensure the quality of our test code, we have a set of ESLint rules in place for our test files. We use our own set of ESLint rules which can be found and reused from [here](https://github.com/code-pushup/eslint-config). The test rules can be found [here](https://github.com/code-pushup/eslint-config/blob/main/docs/vitest.md).
+Vitest is a powerful tool. Its methods should be fully **utilised** to serve the tests. In order to ensure the quality of our test code, we have a set of ESLint rules in place for our test files. We use our own set of ESLint rules which can be found and reused from [here](https://github.com/code-pushup/eslint-config). The test rules can be found [here](https://github.com/code-pushup/eslint-config/blob/main/docs/vitest.md).
 
 Run ESLint on a specific package via `npx nx run <package>:lint`.
 
@@ -69,55 +82,11 @@ TODO: Update to refer to `code-pushup/eslint-config`.
 ## Code coverage
 [![codecov](https://codecov.io/gh/code-pushup/cli/branch/main/graph/badge.svg?token=Y7V489JZ4A)](https://codecov.io/gh/code-pushup/cli)
 
-Code coverage is a metric that measures the percentage of lines of code run in automated tests. This is not to be confused with test coverage which aims to measure how much of the application logic based on business criteria is covered by tests.
+Code coverage is a metric that measures the percentage of lines of code run in automated tests. **This is not to be confused with test coverage** which aims to measure how much of the application logic based on business criteria is covered by tests.
 
 We use [codecov](https://codecov.io/) to measure the ratio of Code PushUp logic executed within our test suites. The code coverage is measured for unit and integration tests only (E2E tests only test critical happy paths).
 
 The code coverage trends may be found [here](https://app.codecov.io/gh/code-pushup/cli).
 
-## Error handling
-TBD (toThrow, console.error, exitProcess)
-
-## Good practices
-The one message that overlaps all the good practices is the optimisation for DAMP (Descriptive and Meaningful Phrases). In test code, most time is spent by reading it and maintaining it. Your test code is most likely to be looked at by other people than yourself. Therefore, the most important quality of your test code is **readability**:
-- The **test description** should clearly define the use case for which the test was written.
-- The test implementation should **cover the defined use case** (and only that use case) in an **expected** way. This means no need for investigation of what the test is doing - it should be obvious.
-- The test should be implemented for the **smallest unit** possible where the use case is testable and focus only on the **relevant** parts of the use case.
-- The **test flow** should be **linear** (no loops or conditionals) and one should be able to read it from top to bottom without having to scroll around or look into other files too much.
-- If it is necessary to use variables or helper functions, their name should be self-explanatory and clearly state the nature of the entity (no 'mock()').
-- **Realistic values** should be used (no 'mock-data' or similar). The test should tell a story which involves an actual user interacting with the application.
-
-
-### Testing strategy for third parties
-
-If the architecture allows it try to aim for a overload.
-
-if not aim to patch the first os third party dependency:
-
-
-First:
-```typescript
-const red = '%3';
-function logInRed(text: string) {
-  console.log(`${red}text${red}`);
-};
-```
-
-Third:
-```typescript
-
-
-vi.mock('@code-pushup/portal-client', async () => {
-  const module: typeof import('@code-pushup/portal-client') =
-    await vi.importActual('@code-pushup/portal-client');
-
-  return {
-    ...module,
-    uploadToPortal: vi.fn(
-      async () => ({ packageName: '@code-pushup/cli' } as ReportFragment),
-    ),
-  };
-});
-
-
-```
+### Errors
+Aside from happy paths, the tests should also verify the application behaviour when something goes wrong. Vitest provides a wide variety of methods for this and should be utilised (`toThrow`, `rejects` and other).
