@@ -1,4 +1,4 @@
-In this document, the way we test Code PushUp is covered and guidelines are included.
+In this document you can find information about the CLI test suite and guidelines for writing tests for the CLI.
 
 # Test suites
 On this project, we distinguish three types of functional tests by scope - unit tests, integration tests and E2E tests. All tests are written using [Vitest](https://vitest.dev/).
