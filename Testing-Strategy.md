@@ -80,8 +80,6 @@ Vitest is a powerful tool. Its methods should be fully **utilised** to serve the
 
 Run ESLint on a specific package via `npx nx run <package>:lint`.
 
-TODO: Update to refer to `code-pushup/eslint-config`.
-
 ## Code coverage
 [![codecov](https://codecov.io/gh/code-pushup/cli/branch/main/graph/badge.svg?token=Y7V489JZ4A)](https://codecov.io/gh/code-pushup/cli)
 
