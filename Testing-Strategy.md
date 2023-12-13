@@ -64,8 +64,8 @@ The one message that overlaps all the good practices is the optimisation for **D
 - A test should only focus on and verify **relevant** parts of a given use case.
 - The **test flow** should be **linear** (no loops or conditionals) and one should be able to **read it from top to bottom** without having to scroll around or look into other files too much.
 - Use **explicit** values. A test knows which exact values it uses. Using too many helper variables and functions can **obscure the logic and coverage** and increases the time necessary to understand the test.
-- If it is necessary to use variables or helper functions, their name should be **self-explanatory** (no `mock()`). The **nature** of the entity should also be clear (refrain from using names similar to production code).
 - **Realistic values** should be used (no `mock-data` or similar). The test should tell a story which involves an actual user interacting with the application.
+- If it is necessary to use variables or helper functions, their name should be **self-explanatory** (no `mock()`). The **nature** of the entity should also be clear (refrain from using names similar to production code).
 
 Now, that doesn't mean that **DRY** (Don't Repeat Yourself) doesn't have its place in the test code. It is a balance (see relevant article [here](https://stackoverflow.com/questions/6453235/what-does-damp-not-dry-mean-when-talking-about-unit-tests)). Here are some of our good practices based on the DRY principle:
 - There should **only be one test** that verifies a specific behaviour. That test should be implemented for the **smallest unit** possible where the use case is testable.
@@ -76,7 +76,7 @@ Now, that doesn't mean that **DRY** (Don't Repeat Yourself) doesn't have its pla
 ## ESLint rules
 [![CI](https://github.com/code-pushup/cli/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/code-pushup/cli/actions/workflows/ci.yml?query=branch%3Amain)
 
-Vitest is a powerful tool. Its methods should be fully **utilised** to serve the tests. In order to ensure the quality of our test code, we have a set of ESLint rules in place for our test files. We use our own set of ESLint rules which can be found and reused from [@code-pushup/eslint-config](https://github.com/code-pushup/eslint-config). The test rules can be found [here](https://github.com/code-pushup/eslint-config/blob/main/docs/vitest.md).
+Vitest is a powerful tool. Its methods should be fully **utilised** to serve the tests. In order to ensure the quality of our test code, we have a set of ESLint rules in place for our test files. We use our own set of ESLint rules which can be found and reused from [@code-pushup/eslint-config](https://github.com/code-pushup/eslint-config). The test rules can be found in [@code-pushup/eslint-config/vitest](https://github.com/code-pushup/eslint-config/blob/main/docs/vitest.md).
 
 Run ESLint on a specific package via `npx nx run <package>:lint`.
 
