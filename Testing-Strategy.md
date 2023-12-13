@@ -64,7 +64,7 @@ The one message that overlaps all the good practices is the optimisation for **D
 - A test should only focus on and verify **relevant** parts of a given use case.
 - The **test flow** should be **linear** (no loops or conditionals) and one should be able to **read it from top to bottom** without having to scroll around or look into other files too much.
 - A test knows which values it needs to pass. Using too many helper variables and functions can **obscure the logic and coverage** and increases the time necessary to understand the test.
-- If it is necessary to use variables or helper functions, their name should be **self-explanatory** and clearly state the **nature** of the entity (no `mock()`).
+- If it is necessary to use variables or helper functions, their name should be **self-explanatory** (no `mock()`). The **nature** of the entity should also be clear (refrain from using names similar to production code).
 - **Realistic values** should be used (no `mock-data` or similar). The test should tell a story which involves an actual user interacting with the application.
 
 Now, that doesn't mean that DRY (Don't Repeat Yourself) doesn't have its place in the test code. It is a balance (see relevant article [here](https://stackoverflow.com/questions/6453235/what-does-damp-not-dry-mean-when-talking-about-unit-tests)). Here are some of our good practices based on the DRY principle:
