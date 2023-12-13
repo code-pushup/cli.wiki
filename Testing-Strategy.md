@@ -85,9 +85,9 @@ Run ESLint on a specific package via `npx nx run <package>:lint`.
 
 Code coverage is a metric that measures the percentage of lines of code run in automated tests. **This is not to be confused with test coverage** which aims to measure how much of the application logic based on business criteria is covered by tests.
 
-We use [codecov](https://codecov.io/) to measure the ratio of Code PushUp logic executed within our test suites. The code coverage is measured for unit and integration tests only (E2E tests only test critical happy paths).
+We use [codecov](https://codecov.io/) tool to measure the ratio of Code PushUp logic executed within our test suites. The code coverage is measured for unit and integration tests only (E2E tests only test critical happy paths).
 
-The code coverage trends may be found [here](https://app.codecov.io/gh/code-pushup/cli).
+Our code coverage trends may be found [here](https://app.codecov.io/gh/code-pushup/cli).
 
 ### Errors
 Aside from happy paths, the tests should also verify the application behaviour when something goes wrong. Vitest provides a wide variety of methods for this and should be utilised (`toThrow`, `rejects` and other).
