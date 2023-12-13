@@ -58,7 +58,7 @@ There is an additional file `reset.mocks.ts` which may be included in the `setup
 # Test quality
 
 ## Good practices
-The one message that overlaps all the good practices is the optimisation for DAMP (Descriptive and Meaningful Phrases). In test code, most time is spent by reading it and maintaining it. Your test code is most likely to be looked at by other people than yourself. Therefore, the most important quality of your test code is **readability**:
+The one message that overlaps all the good practices is the optimisation for **DAMP** (Descriptive and Meaningful Phrases). In test code, most time is spent by reading it and maintaining it. Your test code is most likely to be looked at by other people than yourself. Therefore, the most important quality of your test code is **readability**:
 - The **test description** should clearly define the use case for which the test was written (no 'should return correct data').
 - The test implementation should **cover the defined use case** (and only that use case) in an **expected** way. This means no need for investigation of what the test is doing - it should be obvious.
 - A test should only focus on and verify **relevant** parts of a given use case.
@@ -67,7 +67,7 @@ The one message that overlaps all the good practices is the optimisation for DAM
 - If it is necessary to use variables or helper functions, their name should be self-explanatory and clearly state the nature of the entity (no 'mock()').
 - **Realistic values** should be used (no 'mock-data' or similar). The test should tell a story which involves an actual user interacting with the application.
 
-Now, that doesn't mean that DRY doesn't have its place in the test code. It is a balance (see relevant article [here](https://stackoverflow.com/questions/6453235/what-does-damp-not-dry-mean-when-talking-about-unit-tests)). Here are good practices based on the DRY principle:
+Now, that doesn't mean that DRY (Don't Repeat Yourself) doesn't have its place in the test code. It is a balance (see relevant article [here](https://stackoverflow.com/questions/6453235/what-does-damp-not-dry-mean-when-talking-about-unit-tests)). Here are good practices based on the DRY principle:
 - There should **only be one test** that verifies a specific behaviour. That test should be implemented for the **smallest unit** possible where the use case is testable.
 - If the same function or flow is tested with different sets of inputs (most of the implementation is the same), dynamic testing (`it.each`) should be used.
 
