@@ -76,7 +76,7 @@ Now, that doesn't mean that **DRY** (Don't Repeat Yourself) doesn't have its pla
 ## ESLint rules
 [![CI](https://github.com/code-pushup/cli/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/code-pushup/cli/actions/workflows/ci.yml?query=branch%3Amain)
 
-Vitest is a powerful tool. Its methods should be fully **utilised** to serve the tests. In order to ensure the quality of our test code, we have a set of ESLint rules in place for our test files. We use our own set of ESLint rules which can be found and reused from [here](https://github.com/code-pushup/eslint-config). The test rules can be found [here](https://github.com/code-pushup/eslint-config/blob/main/docs/vitest.md).
+Vitest is a powerful tool. Its methods should be fully **utilised** to serve the tests. In order to ensure the quality of our test code, we have a set of ESLint rules in place for our test files. We use our own set of ESLint rules which can be found and reused from [@code-pushup/eslint-config](https://github.com/code-pushup/eslint-config). The test rules can be found [here](https://github.com/code-pushup/eslint-config/blob/main/docs/vitest.md).
 
 Run ESLint on a specific package via `npx nx run <package>:lint`.
 
