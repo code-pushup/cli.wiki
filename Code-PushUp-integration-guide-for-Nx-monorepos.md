@@ -324,7 +324,7 @@ Now that we have our ESLint configs ready, we can install [`@code-pushup/cli`](h
 1. Install NPM packages:
 
    ```sh
-   npm i -D @code-pushup/{cli,eslint-plugin}
+   npm i -D @code-pushup/cli @code-pushup/eslint-plugin
    ```
 
 2. Create a `code-pushup.config.ts` file:
