@@ -1,2 +1,6 @@
 - https://github.com/unjs
 - https://unlighthouse.dev/ 
+- https://docs.npmjs.com/cli/v10/commands/npm-audit
+- https://stylelint.io/
+- https://snyk.io/
+- 
