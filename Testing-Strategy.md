@@ -5,7 +5,7 @@ On this project, we distinguish three types of functional tests by scope - unit 
 
 ## Unit tests
 - Their scope refers to an isolated unit of code.
-- Aim to only test the internal logic and use mock where needed in order to narrow down the testing scope (file system and other).
+- Aim to only test the internal logic and use mocks where needed in order to narrow down the testing scope (file system and other).
 - These tests are located **next to their production code counterpart** and have the `.unit.test.ts` suffix.
 - One can run unit tests for a given package via `npx nx run <package>:unit-test`
 - One can run all unit tests via `npx nx run-many -t unit-test`
@@ -54,6 +54,10 @@ export default defineConfig({
 ```
 
 There is an additional file [reset.mocks.ts](https://github.com/code-pushup/cli/blob/main/testing-utils/src/lib/setup/reset.mocks.ts) which may be included in the `setupFiles` to automatically reset your mocks.
+
+The main setup is currently divided between unit and integration tests in the following way:
+- Unit tests always have the console, file system and current working directory (points to the in-memory file system) mocked.
+- Integration tests always have the console mocked.
 
 # Test quality
 
