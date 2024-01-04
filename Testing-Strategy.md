@@ -58,6 +58,7 @@ There is an additional file [reset.mocks.ts](https://github.com/code-pushup/cli/
 The main setup is currently divided between unit and integration tests in the following way:
 - Unit tests always have the console, file system and current working directory (points to the in-memory file system) mocked.
 - Integration tests always have the console mocked.
+- Additionally, all unit and integration tests share a global setup where the time zone is set to UTC.
 
 # Test quality
 
