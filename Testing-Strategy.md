@@ -14,8 +14,8 @@ On this project, we distinguish three types of functional tests by scope - unit 
 - Their scope refers to a bigger unit of code in isolation or an integration with a 3rd-party tool.
 - Aim to test the output of the unit as a whole. When communicating with a 3rd-party tool, only tests its usage in CodePushup.
 - These tests are also located **next to their production code counterpart** and have the `.integration.test.ts` suffix.
-- Run unit tests for a given package via `npx nx run <package>:integration-test`
-- Run all unit tests via `npx nx run-many -t integration-test`
+- Run integration tests for a given package via `npx nx run <package>:integration-test`
+- Run all integration tests via `npx nx run-many -t integration-test`
 
 ## End-to-end tests
 - Test the whole CLI application and use actual deployed environment.
