@@ -133,7 +133,7 @@ At this point, you probably have a lot of problems being reported. If `nx lint` 
 This can be achieved by renaming each project's `.eslintrc.json` to `code-pushup.eslintrc.json`, and creating a new `.eslintrc.json` per project which extends `./code-pushup.eslintrc.json` with additional overrides which turn off failing rules. You can copy-paste and run the [`eslint-to-code-pushup.mjs` script](https://github.com/code-pushup/cli/blob/main/tools/eslint-to-code-pushup.mjs) (also pasted below) to automate this for you. The result should look like [`packages/core/.eslintrc.json`](https://github.com/code-pushup/cli/blob/main/packages/core/.eslintrc.json) from the Code PushUp CLI repo, for example.
 
 <details>
-<summary><code>eslint-to-code-pushup.mjs</code></summary>
+<summary><code lang="javascript">eslint-to-code-pushup.mjs</code></summary>
 
 ```js
 import {
