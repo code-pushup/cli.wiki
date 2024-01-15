@@ -93,7 +93,9 @@ Code PushUp provides several recommended ESLint presets in the [`@code-pushup/es
              {
                "prefixes": ["cp"] // <-- replace with your own prefix
              }
-           ]
+           ],
+           // if you wish to enforce control flow syntax:
+           "@angular-eslint/template/prefer-control-flow": "warn"
          }
        },
        {
