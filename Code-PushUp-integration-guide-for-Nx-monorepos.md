@@ -18,7 +18,7 @@ Code PushUp provides several recommended ESLint presets in the [`@code-pushup/es
 1. Install peer dependencies as required (for more info, see each config's setup docs):
 
    ```sh
-   npm i -D eslint-plugin-{cypress,deprecation,functional@latest,jest,import,no-secrets,promise,rxjs,sonarjs,unicorn@48} eslint-import-resolver-typescript
+   npm i -D eslint-plugin-{cypress,deprecation,functional@latest,jest,import,promise,rxjs,sonarjs,unicorn@48} eslint-import-resolver-typescript
    ```
 
 2. Install Code PushUp's ESLint config package:
