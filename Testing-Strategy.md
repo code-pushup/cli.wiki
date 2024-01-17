@@ -77,6 +77,9 @@ Now, that doesn't mean that **DRY** (Don't Repeat Yourself) doesn't have its pla
 - **Reusable** testing utilities should live in `testing-utils`, see [Testing utilities](#testing-utilities) section.
 - **Shared setup** should be configured in a vitest configuration file, see [Mocking](#mocking) section.
 
+### The bottom line
+I found it best to imagine **I am writing tests for a colleague who hasn't implemented this feature**. They are most likely reviewing my code, debugging a failing test or checking the test coverage. So they want to either find out **what behaviour** is being tested (and **how**) or where the tested **values** come from.
+
 ## ESLint rules
 [![CI](https://github.com/code-pushup/cli/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/code-pushup/cli/actions/workflows/ci.yml?query=branch%3Amain)
 
