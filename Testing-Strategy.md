@@ -62,6 +62,10 @@ The main setup is currently divided between unit and integration tests in the fo
 # Test quality
 
 ## Good practices
+### Motivation
+I found it best to imagine **I am writing tests for a colleague who hasn't implemented that feature**. They are most likely reviewing my code, debugging a failing test or checking the test coverage. So they want to either find out **what behaviour** is being tested (and **how**) or where the tested **values** come from. And the less time they spend on trying to understand the tests, the better.
+
+### Principles
 The one message that overlaps all the good practices is the optimisation for **DAMP** (Descriptive and Meaningful Phrases). In test code, most time is spent by reading it and maintaining it. Your test code is most likely to be looked at by other people than yourself. Therefore, the most important quality of your test code is **readability**. The following principles should be followed when writing tests:
 - The **test description** should clearly define the **use case** for which the test was written (no `should return correct data`). It should not merely describe the implementation (no `when X is set to true, Y is returned`).
 - The test implementation should **cover the defined use case** (and only that use case) in an **expected** way. This means no need for investigation of what the test is doing - it should be obvious.
@@ -77,8 +81,6 @@ Now, that doesn't mean that **DRY** (Don't Repeat Yourself) doesn't have its pla
 - **Reusable** testing utilities should live in `testing-utils`, see [Testing utilities](#testing-utilities) section.
 - **Shared setup** should be configured in a vitest configuration file, see [Mocking](#mocking) section.
 
-### Bottom line
-I found it best to imagine **I am writing tests for a colleague who hasn't implemented that feature**. They are most likely reviewing my code, debugging a failing test or checking the test coverage. So they want to either find out **what behaviour** is being tested (and **how**) or where the tested **values** come from. And the less time they spend on trying to understand the tests, the better.
 
 ## ESLint rules
 [![CI](https://github.com/code-pushup/cli/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/code-pushup/cli/actions/workflows/ci.yml?query=branch%3Amain)
