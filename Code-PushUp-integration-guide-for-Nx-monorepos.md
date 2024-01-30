@@ -370,7 +370,7 @@ Now that we have our ESLint configs ready, we can install [`@code-pushup/cli`](h
 4. Collect a first report (be patient, it may take a while):
 
    ```sh
-   npx code-pushup collect --config code-pushup.config.ts
+   npx code-pushup collect
    ```
 
    Report summary will be printed to terminal, and two files should be created:
@@ -473,7 +473,7 @@ const config: CoreConfig = {
 Then set the `CP_API_KEY` environment variable to the value you created earlier and run the `upload` command (will look for `.code-pushup/report.json` file):
 
 ```sh
-CP_API_KEY=... npx code-pushup upload --config code-pushup.config.ts
+CP_API_KEY=... npx code-pushup upload
 ```
 
 > [!WARNING]
