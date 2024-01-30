@@ -507,7 +507,7 @@ jobs:
         run: npm ci
       # Code PushUp command
       - name: Collect and upload Code PushUp report
-        run: npx code-pushup autorun --config=code-pushup.config.ts
+        run: npx code-pushup autorun
         env:
           # provide secret as environment variable
           CP_API_KEY: ${{ secrets.CP_API_KEY }}
