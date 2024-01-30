@@ -459,7 +459,7 @@ const config: CoreConfig = {
   // ... plugins, categories, etc. ...
   upload: {
     // portal API for staging environment
-    server: 'https://portal-api-r6nh2xm7mq-ez.a.run.app/graphql',
+    server: 'https://api.staging.code-pushup.dev/graphql',
     // API key you created earlier, but use environment variable to keep it secret
     apiKey: process.env.CP_API_KEY!,
     // replace with the slug of your organization
