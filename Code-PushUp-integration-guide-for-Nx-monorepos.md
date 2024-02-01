@@ -338,11 +338,6 @@ Now that we have our ESLint configs ready, we can install [`@code-pushup/cli`](h
    import type { CoreConfig } from '@code-pushup/models';
 
    const config: CoreConfig = {
-     persist: {
-       outputDir: '.code-pushup',
-       filename: 'report',
-       format: ['json', 'md'],
-     },
      plugins: [await eslintPlugin(await eslintConfigFromNxProjects())],
      categories: [
        {
