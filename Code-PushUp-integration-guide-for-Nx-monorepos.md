@@ -440,7 +440,7 @@ In order to upload the report to the portal, you'll need to have access to an or
 
 If your repository is on GitHub, then the [_Code PushUp (staging)_ GitHub App](https://github.com/apps/code-pushup-staging) must be installed there, so that the portal has permissions to query for branches and commits.
 
-If the project doesn't yet exist in the staging database, it needs to be added to the organization and linked to the correct repository. This can be done in the portal repository with `npm run add-project` (requires `MONGODB_URI` environment variable with connection string for staging DB).
+If the project doesn't yet exist in the staging database, it needs to be added to the organization and linked to the correct repository. This can be done in the portal repository with `npm run add-organization` and subsequently `npm run add-project` (requires `MONGODB_URI` environment variable with connection string for staging DB).
 
 ### Upload configuration
 
