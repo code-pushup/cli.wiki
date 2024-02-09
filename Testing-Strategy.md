@@ -97,6 +97,3 @@ Code coverage is a metric that measures the percentage of lines of code run in a
 We use [codecov](https://codecov.io/) tool to measure the ratio of Code PushUp logic executed within our test suites. The code coverage is measured for unit and integration tests only (E2E tests only test critical happy paths).
 
 Our code coverage trends may be found [here](https://app.codecov.io/gh/code-pushup/cli).
-
-### Unhappy paths
-Aside from happy paths, the tests should also cover the application behaviour when something goes wrong. Vitest provides a wide variety of methods for this and should be utilised (`toThrow`, `rejects` and other).
