@@ -71,6 +71,15 @@ The 3 main packages `models`, `core`, `cli` encapsulate a specific responsibilit
 3. `cli` - reuses `model` and maintains all validations and parsing logic for less strict types. It executes the `core` logic.
    Types exposed here are less strict like `Flags`, `Raw` or `In`. Most of the less strict types are turned to strict types in this layer. 
 
+```mermaid
+flowchart LR
+
+Model
+Core --> Model
+Cli --> Model
+Cli --> Core
+```
+
 # Example 
 
 ```ts
