@@ -123,13 +123,14 @@ type ConfigFlags = { configPath?: string } & Partial<DotNotation<PersistOptions>
 
 // --> Inside Middleware
 
-type ConfigOptions = PluginOptions & PersistOptions;
+type ConfigRaw = PluginOptions & DeepPartial<PersistOptions>;
 
 // GlobalFlags to GlobalOptions
 // ConfigFlags to DeepPartial<PersistOptions>
-// GlobalFlags.configPath to ConfigRaw (PluginOptions & DeepPartial<PersistOptions>)
+// GlobalFlags.configPath to ConfigRaw
 // zod(DeepPartial<PersistOptions> & ConfigRaw & DEFAULTS): ConfigOptions
-type ConfigMiddleware<T extends GlobalFlags & ConfigFlags> = (args: T) => GlobalOptions & ConfigOptions;
+
+type ConfigMiddleware<T extends GlobalFlags & ConfigFlags & DEFAULTS> = (args: T) => GlobalOptions & ConfigOptions;
 // ---|
 
 // Collect
@@ -143,7 +144,8 @@ type CollectFlags = {
 // CollectFlags to CollectOnlyOptions
 // ConfigOptions to PluginOptions & PersistOptions
 // zod(PluginOptions & PersistOptions & DEFAULTS_OR_ERROR): CollectOptions
-type CollectMiddleware = (args: GlobalOptions & ConfigOptions & CollectFlags) => GlobalOptions & CollectOptions;
+
+type CollectMiddleware<T extends GlobalOptions & ConfigOptions & CollectFlags> = (args: T) => GlobalOptions & CollectOptions;
 // ---|
 
 // Call collectLogic
