@@ -111,7 +111,7 @@ Run ESLint on a specific package via `npx nx run <package>:lint`.
 Code coverage is a metric that measures the percentage of lines of code run in automated tests.
 
 > [!NOTE]
-> Code coverage is **not to be confused with test coverage** which aims to measure how much of the application logic based on business criteria is covered by tests.
+> Code coverage should **not to be confused with test coverage** which aims to measure how much of the application logic based on business criteria is covered by tests.
 
 We use [codecov](https://codecov.io/) tool to measure the ratio of Code PushUp logic executed within our test suites. The code coverage is measured for unit and integration tests only (E2E tests only test critical happy paths).
 
