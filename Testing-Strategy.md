@@ -59,6 +59,16 @@ The main setup is currently divided between unit and integration tests in the fo
 - Unit tests always have the console, file system and current working directory (points to the in-memory file system) mocked.
 - Integration tests always have the console mocked.
 
+## Test outputs
+In order to keep the repository clean, test outputs should target ignored folders, such as `node_modules` or `tmp`.
+
+The `tmp` folder flow should be as follows:
+- Any test that needs outputs should create its own subfolder under `tmp`, e.g. in `beforeAll` of a given test suite.
+- After the test suite is run, this subfolder should be removed in `afterAll`.
+
+[!IMPORTANT]
+> Hello
+
 # Test quality
 
 ## Good practices
