@@ -66,6 +66,9 @@ The `tmp` folder flow should be as follows:
 - Any test that needs outputs should create its own subfolder under `tmp`, e.g. in `beforeAll` of a given test suite.
 - After the test suite is run, this subfolder should be removed in `afterAll`.
 
+> [!TIP]
+> `setupTestFolder` and `teardownTestFolder` utility functions from [test-folder-setup](https://github.com/code-pushup/cli/blob/main/testing/test-setup/src/lib/test-folder.setup.ts) may be used.
+
 > [!IMPORTANT]
 > A test suite should not expect the `tmp` folder to be created. Therefore, the subfolder should be created via [mkdir](https://nodejs.org/api/fs.html#fspromisesmkdirpath-options) with `{ recursive: true }`.
 > Likewise, a test suite should not remove the `tmp` folder itself, only the subfolder needed for the given test suite.
