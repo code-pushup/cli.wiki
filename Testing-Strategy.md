@@ -66,7 +66,7 @@ The `tmp` folder flow should be as follows:
 - Any test that needs outputs should create its own subfolder under `tmp`, e.g. in `beforeAll` of a given test suite.
 - After the test suite is run, this subfolder should be removed in `afterAll`.
 
-[!IMPORTANT]
+> [!IMPORTANT]
 > Hello
 
 # Test quality
