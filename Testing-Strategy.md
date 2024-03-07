@@ -29,14 +29,14 @@ The test suites are automatically run within the CI workflow in the following sc
 - All tests are run on one platform after a pull request is merged to update the code coverage (see [code coverage pipeline](https://github.com/code-pushup/cli/actions/workflows/code-coverage.yml)).
 
 # Testing utilities
-In order to keep the maintenance cost lower, there is a package dedicated to testing utilities called `testing-utils`. Any fixtures, helper functions, constants or mocks usable by multiple tests should be added here.
+In order to keep the maintenance cost lower, there is a folder dedicated to testing utilities called `testing`. Any fixtures, helper functions, constants or mocks usable by multiple tests should be added to the [test-utils](https://github.com/code-pushup/cli/tree/main/testing/test-utils) subfolder.
 
 The folder structure should be `fixtures` for fixed data or examples and `utils` for utility functions.
 
 The exception to this may be a utility which is applicable only to the current package. In this case, each package shall use the `mocks` folder to mirror the hierarchy of the `testing-utils` - fixtures go into `fixtures` subfolder and functions into `utils` subfolder. TypeScript is set up to include this folder only for its test configuration.
 
 ## Mocking
-Each test suite has a predefined set of setup files which mock appropriate parts of the logic. These mock setups may be found in the [setup](https://github.com/code-pushup/cli/tree/main/testing-utils/src/lib/setup) folder of the `testing-utils` library.
+Each test suite has a predefined set of setup files which mock appropriate parts of the logic. These mock setups may be found in the [setup](https://github.com/code-pushup/cli/tree/main/testing/test-setup) folder of the `testing-utils` library.
 
 One may apply them inside `vitest.(unit|integration|e2e).config.ts` in the following way:
 
@@ -52,8 +52,8 @@ export default defineConfig({
   },
 });
 ```
-
-There is an additional file [reset.mocks.ts](https://github.com/code-pushup/cli/blob/main/testing-utils/src/lib/setup/reset.mocks.ts) which may be included in the `setupFiles` to automatically reset your mocks.
+> [!NOTE]
+> There is an additional file [reset.mocks.ts](https://github.com/code-pushup/cli/blob/main/testing-utils/src/lib/setup/reset.mocks.ts) which may be included in the `setupFiles` to automatically reset your mocks.
 
 The main setup is currently divided between unit and integration tests in the following way:
 - Unit tests always have the console, file system and current working directory (points to the in-memory file system) mocked.
@@ -67,7 +67,8 @@ The `tmp` folder flow should be as follows:
 - After the test suite is run, this subfolder should be removed in `afterAll`.
 
 > [!IMPORTANT]
-> Hello
+> Your tests should not expect the `tmp` folder to be created. Therefore, the subfolder should be created via [mkdir](https://nodejs.org/api/fs.html#fspromisesmkdirpath-options) with `{ recursive: true }`.
+> Your tests should not remove the `tmp` folder itself, only the subfolder needed for the given test suite.
 
 # Test quality
 
