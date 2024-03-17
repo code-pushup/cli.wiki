@@ -44,7 +44,7 @@ For a full list of available flags check out [this document](https://peter.sh/ex
 2. Check if the flag got accepted. This is quite unintuitive as we would expect the passed flag to be visible under `chrome://flags/` but as you can see in the screen shot it is not visible. 
 <img width="1202" alt="chrome-flags" src="https://github.com/code-pushup/cli/assets/10064416/a4bae80d-c46c-4589-afea-8d923e5752cd">
 Instead open `chrome://version/` and look under the "Command Line" section.  
-<img width="1202" alt="chrome-version" src="https://github.com/code-pushup/cli/assets/10064416/3a7cd4c8-7cba-4bb0-a077-0cad30139e6b">
+<img width="1202" alt="chrome-version" src="https://github.com/code-pushup/cli/assets/10064416/a41f1d65-6d96-41a6-a28c-9b9bde8f43e1">
 
 
 ### Resources
