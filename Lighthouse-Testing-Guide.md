@@ -24,7 +24,7 @@ To generate initialise or edit the file structure under `chromium-user-data` do 
 
 To reset the above just delete the folder and apply the settings again.
 
-_Our chromium is preconfigured with the following settings:_
+_A helpful chromium setup is preconfigured with the following settings:_
 
 - A user profile is set up. This enables certain debugging related options as well as help to visually distinguish between test setups as the header bar is colored.
   <img width="1202" alt="settings-manage-profile" src="https://github.com/code-pushup/cli/assets/10064416/91c4e3b9-75e1-43a7-b003-4d375f4efd2d">
