@@ -5,7 +5,7 @@ To e2e test lighthouse properly we work with a predefined testing setup.
 
 ## Chrome path
 
-On some OS there could be a problem finding the path to chromium. 
+On some OS there could be a problem finding the path to Chrome. 
 
 The error looks like this: `Runtime error encountered: No Chrome installations found.`
 
