@@ -47,4 +47,6 @@ Instead open `chrome://version/` and look under the "Command Line" section.
 <img width="1202" alt="chrome-version" src="https://github.com/code-pushup/cli/assets/10064416/3a7cd4c8-7cba-4bb0-a077-0cad30139e6b">
 
 
+### Resources
+- https://www.chromium.org/developers/how-tos/run-chromium-with-flags/
 
