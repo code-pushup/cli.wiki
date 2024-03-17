@@ -19,6 +19,7 @@
 ## 🧪 Testing
 - [testing strategy](https://github.com/code-pushup/cli/wiki/Testing-Strategy)
 - [data and types strategy](https://github.com/code-pushup/cli/wiki/Data-and-Type's-Strategy)
+- [lighthouse testing/debugging](https://github.com/code-pushup/cli/wiki/Lighthouse-Testing-Guide)
 
 ## 🦮 Guides
 - [integration guide for Nx monorepos](https://github.com/code-pushup/cli/wiki/Code-PushUp-integration-guide-for-Nx-monorepos)
