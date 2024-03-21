@@ -16,9 +16,11 @@
 - [3rd party libs](https://github.com/code-pushup/cli/wiki/Research:-CLI-third-party-libs)
 - [ES Modules vs CommonJS](https://github.com/code-pushup/cli/wiki/Research:-ES-Modules-vs-CommonJS)
 
+## ⚙️ Architecture  
+- [data and types strategy](https://github.com/code-pushup/cli/wiki/Data-and-Type's-Strategy)
+
 ## 🧪 Testing
 - [testing strategy](https://github.com/code-pushup/cli/wiki/Testing-Strategy)
-- [data and types strategy](https://github.com/code-pushup/cli/wiki/Data-and-Type's-Strategy)
 - [lighthouse testing/debugging](https://github.com/code-pushup/cli/wiki/Lighthouse-Testing-Guide)
 
 ## 🦮 Guides
