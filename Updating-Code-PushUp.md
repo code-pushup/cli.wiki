@@ -10,7 +10,7 @@ Check that all `@code-pushup` packages have the same version installed (`@code-p
 
 ## Updating to latest versions
 
-- NPM: `npm i @code-pushup/{cli,eslint-plugin,coverage-plugin,js-packages-plugin}` followed by `npm upgrade @code-pushup/{core,models,utils}`
+- NPM: `npm i @code-pushup/{cli,eslint-plugin,coverage-plugin,js-packages-plugin}@latest` followed by `npm upgrade @code-pushup/{core,models,utils}`
 - Yarn 1: `yarn upgrade --scope @code-pushup --latest`
 - Yarn 2+: `yarn up @code-pushup/* -R`
 
