@@ -28,6 +28,9 @@ The test suites are automatically run within the CI workflow in the following sc
 - Each affected test suite shall have its linter run inside a pull request.
 - All tests are run on one platform after a pull request is merged to update the code coverage (see [code coverage pipeline](https://github.com/code-pushup/cli/actions/workflows/code-coverage.yml)).
 
+> [!NOTE]
+> In order to maintain a smooth DX, integration tests with a longer run-time (above 20 seconds) are excluded by default when executing tests locally. To include all tests, define `INCLUDE_SLOW_TESTS=true` in your `.env` file.
+
 # Testing utilities
 In order to keep the maintenance cost lower, there is a folder dedicated to testing utilities called `testing`. Any fixtures, helper functions, constants or mocks usable by multiple tests should be added to the [test-utils](https://github.com/code-pushup/cli/tree/main/testing/test-utils) subfolder.
 
