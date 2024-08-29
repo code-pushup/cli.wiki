@@ -119,7 +119,7 @@ The underlying implementation is in [Nodemailer](https://nodemailer.com/), so re
 
 An additional `EMAIL_SENDER` environment variable is supported to set the address emails are sent from. Otherwise, the `EMAIL_AUTH__USER` environment variable is used as the sender address.
 
-Example for [GMail in Google Workspace using service account with domain-wide delegation](https://blog.shaoula.com/using-nodemailer-with-google-workspace-oauth2-c338834659b2):
+Example for [GMail in Google Workspace using service account with domain-wide delegation](https://blog.shaoula.com/using-nodemailer-with-google-workspace-oauth2-c338834659b2) (in case of problems, [set OAuth2 scope to `https://mail.google.com/`](https://nodemailer.com/smtp/oauth2/#troubleshooting:~:text=The%20correct%20OAuth2%20scope%20for%20Gmail%20SMTP%20is%20https%3A//mail.google.com/%2C%20make%20sure%20your%20client%20has%20this%20scope%20set%20when%20requesting%20permissions%20for%20an%20user) instead of `https://www.googleapis.com/auth/gmail.send`):
 
 ```sh
 EMAIL_HOST=smtp.gmail.com
@@ -129,6 +129,7 @@ EMAIL_AUTH__TYPE=OAuth2
 EMAIL_AUTH__USER=john.doe@example.com # some email from Google Workspace
 EMAIL_AUTH__SERVICE_CLIENT=123456789... # "client_id" of service account
 EMAIL_AUTH__PRIVATE_KEY="-----BEGIN PRIVATE KEY-----\n████████████████" # "private_key" from service account's .json key, redacted
+
 ```
 
 Example for [GMail using App Password](https://medium.com/@y.mehnati_49486/how-to-send-an-email-from-your-gmail-account-with-nodemailer-837bf09a7628#:~:text=5.%20Get%20the,custom%20application/device):
