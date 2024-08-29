@@ -93,7 +93,7 @@ GITHUB_APP_PRIVATE_KEY="-----BEGIN RSA PRIVATE KEY-----\n███████�
 
 The portal API needs to fetch repository content (branches, commits, etc.) from the Git provider where the project's source code is hosted. For projects hosted on GitLab, read-only access to the GitLab API is needed.
 
-The `GITLAB_TOKEN` variable should contain an access token with `read_api` and `read_repository` scopes. It can be a personal access token, group access token, etc. - more info in [_GitLab Token overview_](https://docs.gitlab.com/ee/security/token_overview.html) docs.
+The `GITLAB_TOKEN` variable should contain an access token with `read_api` and `read_repository` scopes. It can be a personal access token, group access token, etc. - more info in [_GitLab Token overview_](https://docs.gitlab.com/ee/security/token_overview.html) docs. For private projects, the minimum required role for group/project tokens is `Reporter` (more info in [_Permissions and roles - Repository_](https://docs.gitlab.com/ee/user/permissions.html#repository) docs).
 
 > [!WARNING]
 > The user/group who owns the access token must have access to all GitLab projects integrated in the portal.
