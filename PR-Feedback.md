@@ -1,3 +1,5 @@
+> Original content here: https://github.com/code-pushup/cli/issues/478
+
 ### User story
 
 As a user, I want to get feedback on my pull requests, which tells me how the proposed changes will impact my Code PushUp reports. Specifically, I want a comment to be posts a report diff summary in Markdown. The diff should list which categories and audits have improved or regressed, and by how much.
