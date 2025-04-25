@@ -1,7 +1,7 @@
 This is a guide for how to integrate Code PushUp CLI and ESLint plugin in an Nx monorepo, and how to automatically upload reports to portal's staging environment.
 
 > [!WARNING]
-> Only Nx 17 is supported. If your repo uses an older version, you'll need to update first - run `npx nx migrate latest --interactive` (confirm latest versions of TypeScript and Angular), followed by `npx nx migrate --run-migrations` ([more info in Nx docs](https://nx.dev/recipes/tips-n-tricks/advanced-update)).
+> Only Nx 17+ is supported. If your repo uses an older version, you'll need to update first - run `npx nx migrate latest --interactive` (confirm latest versions of TypeScript and Angular), followed by `npx nx migrate --run-migrations` ([more info in Nx docs](https://nx.dev/recipes/tips-n-tricks/advanced-update)).
 
 ## ESLint config
 
