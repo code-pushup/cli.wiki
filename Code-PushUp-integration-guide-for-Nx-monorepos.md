@@ -492,9 +492,9 @@ jobs:
     steps:
       # prerequisites
       - name: Checkout repository
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
       - name: Set up Node.js
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
@@ -510,7 +510,7 @@ jobs:
           NODE_OPTIONS: --max-old-space-size=8192
       # optional extra step if you want to preserve report.json, report.md
       - name: Save report files as workflow artifact
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           name: code-pushup-report
           path: .code-pushup/
