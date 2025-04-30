@@ -493,6 +493,10 @@ jobs:
       # prerequisites
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          # checkout the head commit of the PR so Code PushUp collects for the latest commit (not the artificial merge commit with main). Ignored on "push", as it does not find `event.pull_request`
+          ref: ${{ github.event.pull_request.head.sha }}
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
