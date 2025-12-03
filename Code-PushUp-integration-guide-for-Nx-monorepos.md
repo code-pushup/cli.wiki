@@ -132,7 +132,7 @@ Code PushUp provides several recommended ESLint presets in the [`@code-pushup/es
 
 At this point, you probably have a lot of problems being reported. If `nx lint` is a required check in CI, some way to temporarily disable the failing rules is needed. While the CI should pass, we still want those problems to be reported to Code PushUp.
 
-This can be achieved by renaming each project's `.eslintrc.json` to `code-pushup.eslintrc.json`, and creating a new `.eslintrc.json` per project which extends `./code-pushup.eslintrc.json` with additional overrides which turn off failing rules. You can copy-paste and run the [`eslint-to-code-pushup.mjs` script](https://github.com/code-pushup/cli/blob/main/tools/eslint-to-code-pushup.mjs) (also pasted below) to automate this for you. The result should look like [`packages/core/.eslintrc.json`](https://github.com/code-pushup/cli/blob/main/packages/core/.eslintrc.json) from the Code PushUp CLI repo, for example.
+This can be achieved by renaming each project's `.eslintrc.json` to `code-pushup.eslintrc.json`, and creating a new `.eslintrc.json` per project which extends `./code-pushup.eslintrc.json` with additional overrides which turn off failing rules. You can use [`@push-based/](https://github.com/push-based/eslint/tree/main/packages/eslint-next) (or the code pasted below) to automate this for you. The result should look like [`packages/core/.eslintrc.json`](https://github.com/code-pushup/cli/blob/main/packages/core/.eslintrc.json) from the Code PushUp CLI repo, for example.
 
 <details>
 <summary><code lang="javascript">eslint-to-code-pushup.mjs</code></summary>
