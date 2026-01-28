@@ -217,6 +217,8 @@ Once the customer's Google Cloud project has been created, you'll need to find t
 
 You can deploy to Cloud Run manually, but it is more future-proof to create a CI/CD pipeline, as it makes later updates easy to deploy. The [gcloud CLI](https://cloud.google.com/sdk/gcloud) needs to be installed and for CI/CD you'll need to [authorize a service account](https://cloud.google.com/iam/docs/service-account-creds) (e.g. via service account key or Workflow Identity Federation) which has at least _Cloud Run Admin_ and _Service Account User_ roles.
 
+### API
+
 The command to deploy API to Cloud Run should then look something like this (refer to [API environment configuration](https://github.com/code-pushup/cli/wiki/Portal-environment-variables#environment-variables-for-api) regarding `--set-env-vars`):
 ```sh
 gcloud run deploy code-pushup-portal-api \
@@ -235,6 +237,8 @@ gcloud run deploy code-pushup-portal-api \
   --set-env-vars=HMAC_SECRET=...
 ```
 
+### UI
+
 And the command to deploy UI to Cloud Run should look something like this (refer to [UI environment configuration](https://github.com/code-pushup/cli/wiki/Portal-environment-variables#environment-variables-for-ui) regarding `--set-env-vars`):
 
 ```sh
@@ -247,6 +251,57 @@ gcloud run deploy code-pushup-portal-ui \
   --set-env-vars=API_URL=...
 
 ```
+
+### Database cleanup
+
+Optionally, you may schedule background jobs that clean up the database. There are currently 2 jobs that remove data from irrelevant reports, helping to reduce data size and associated costs.
+
+- `deleteUnreachableReports` - Removes reports for detached commits, i.e., any commit that isn't reachable from a remote branch. Such commits can be quite common in repositories that regularly rebase, squash, force push, or delete branches.
+- `deleteOldReports` - Removes all reports older than 90 days.
+
+The background jobs have their own Docker image, which needs to be deployed as a (stateless) container. The deployment should include a subset of the environment variables described in [API environment configuration](https://github.com/code-pushup/cli/wiki/Portal-environment-variables#environment-variables-for-api) - namely, MongoDB and GitHub/GitLab variables.
+
+```sh
+gcloud run deploy code-pushup-portal-bg-jobs \
+  --image=europe-docker.pkg.dev/code-pushup/portal/portal-bg-jobs:latest \
+  --platform=managed \
+  --region=europe-west1 \
+  --allow-unauthenticated \
+  --set-env-vars=MONGODB_URI=... \
+  --set-env-vars=MONGODB_IS_REPLICA_SET=.. \
+  --set-env-vars=GITLAB_HOST=... \
+  --set-env-vars=GITLAB_TOKEN=...
+```
+
+Once deployed, a cron job can be scheduled to trigger cleanup jobs at some regular interval (e.g. weekly). Jobs can be triggered individually (`POST <bg-jobs-url>/deleteUnreachableReports`, `POST <bg-jobs-url>/deleteOldReports`) or all at once (`POST <bg-jobs-url>`).
+
+<details>
+<summary>GitHub Actions example</summary>
+
+```yml
+name: Code PushUp - DB cleanup
+
+on:
+  schedule:
+    - cron: '30 16 * * 2' # 16:30 every Tuesday
+
+env:
+  BG_JOBS_URL: https://bg-jobs.code-pushup.example.com
+
+jobs:
+  bg_jobs:
+    name: Background jobs
+    runs-on: ubuntu-latest
+    steps:
+      - name: Delete unreachable reports
+        run: curl -X POST --fail-with-body ${{ env.BG_JOBS_URL }}/deleteUnreachableReports | jq .
+      - name: Delete old reports
+        run: curl -X POST --fail-with-body ${{ env.BG_JOBS_URL }}/deleteOldReports | jq .
+```
+
+</details>
+
+### Final steps
 
 <details>
 <summary>GitHub Actions example</summary>
@@ -309,6 +364,32 @@ jobs:
             --set-env-vars=EMAIL_AUTH__SERVICE_CLIENT=107438341143996518602 \
             --set-env-vars=EMAIL_AUTH__PRIVATE_KEY="${{ secrets.EMAIL_PRIVATE_KEY }}" \
             --set-env-vars=HMAC_SECRET=${{ secrets.HMAC_SECRET }}
+
+  # optional
+  deploy_bg_jobs:
+    runs-on: ubuntu-latest
+    name: Deploy BG Jobs
+    steps:
+      - id: auth
+        name: Authenticate to Google Cloud
+        uses: google-github-actions/auth@v2
+        with:
+          credentials_json: ${{ secrets.SERVICE_ACCOUNT_KEY }}
+      - name: Set up Google Cloud SDK
+        uses: google-github-actions/setup-gcloud@v2
+      - name: Deploy background jobs image to Cloud Run
+        run: |
+          gcloud run deploy code-pushup-portal-bg-jobs \
+            --image=europe-docker.pkg.dev/code-pushup/portal/portal-bg-jobs:latest \
+            --platform=managed \
+            --region=europe-west4 \
+            --allow-unauthenticated \
+            --memory=8Gi \
+            --cpu=2 \
+            --set-env-vars=MONGODB_URI=${{ secrets.MONGODB_URI }} \
+            --set-env-vars=MONGODB_IS_REPLICA_SET=true \
+            --set-env-vars=GITHUB_APP_ID=197378 \
+            --set-env-vars=GITHUB_APP_PRIVATE_KEY="${{ secrets.GH_APP_PRIVATE_KEY }}"
 ```
 
 </details>
@@ -386,6 +467,21 @@ deploy-ui:
         --port=80 \
         --set-env-vars=API_URL=https://api.code-pushup.example.com/graphql
 
+deploy-bg-jobs:
+  <<: *setup
+  script:
+    - |
+      gcloud run deploy code-pushup-portal-bg-jobs \
+        --image=europe-docker.pkg.dev/code-pushup/portal/portal-bg-jobs:latest \
+        --platform=managed \
+        --region=europe-west1 \
+        --allow-unauthenticated \
+        --memory=8Gi \
+        --cpu=2 \
+        --set-env-vars=MONGODB_URI=$(cat $MONGODB_URI_PATH) \
+        --set-env-vars=MONGODB_IS_REPLICA_SET=true \
+        --set-env-vars=GITLAB_HOST=https://gitlab.example.com \
+        --set-env-vars=GITLAB_TOKEN=$(cat $GITLAB_TOKEN_PATH)
 ```
 
 </details>
