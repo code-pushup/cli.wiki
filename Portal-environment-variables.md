@@ -158,3 +158,11 @@ If you have Node installed, then simply execute `node -e "console.log(require('c
 
 Example:
 - `HMAC_SECRET=████████████████████████████████ # 64 hex characters, redacted`
+
+### `PORT` and `HOST`
+
+By default, the HTTP server runs on localhost with a predefined port (e.g., `http://localhost:4000`). The default ports are subject to change, so it is recommended to set a port using the `PORT` environment variable (some services like [Cloud Run](https://docs.cloud.google.com/run/docs/configuring/services/containers#configure-port) set this variable automatically). If you need to override the hostname, use the `HOST` environment variable.
+
+Example:
+- `PORT=8080`
+- `HOST=0.0.0.0`
