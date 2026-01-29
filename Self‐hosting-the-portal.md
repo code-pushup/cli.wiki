@@ -259,7 +259,7 @@ Optionally, you may schedule background jobs that clean up the database. There a
 - `deleteUnreachableReports` - Removes reports for detached commits, i.e., any commit that isn't reachable from a remote branch. Such commits can be quite common in repositories that regularly rebase, squash, force push, or delete branches.
 - `deleteOldReports` - Removes all reports older than 90 days.
 
-The background jobs have their own Docker image, which needs to be deployed as a (stateless) container. The deployment should include a subset of the environment variables described in [API environment configuration](https://github.com/code-pushup/cli/wiki/Portal-environment-variables#environment-variables-for-api) - namely, MongoDB and GitHub/GitLab variables.
+The background jobs have their own Docker image, which needs to be deployed as a (stateless) container. The deployment should include a subset of the environment variables described in [API environment configuration](https://github.com/code-pushup/cli/wiki/Portal-environment-variables#environment-variables-for-api) - namely, [MongoDB](https://github.com/code-pushup/cli/wiki/Portal-environment-variables#mongodb_uri-and-mongodb_is_replica_set), [GitHub](https://github.com/code-pushup/cli/wiki/Portal-environment-variables#github_app_id-and-github_app_private_key) or [GitLab](https://github.com/code-pushup/cli/wiki/Portal-environment-variables#gitlab_token-and-gitlab_host), and optionally [port or host](https://github.com/code-pushup/cli/wiki/Portal-environment-variables#port-and-host) variables.
 
 ```sh
 gcloud run deploy code-pushup-portal-bg-jobs \
